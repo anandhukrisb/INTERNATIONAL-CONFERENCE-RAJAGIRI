@@ -3242,6 +3242,151 @@
                 text-align: justify;
             }
         }
+
+        /* International Delegates Announcement Modal (Theme-aligned) */
+        .intl-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 6, 40, 0.72);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .intl-modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .intl-modal-card {
+            background: #FDFBF7;
+            border: 1px solid rgba(201, 162, 39, 0.45);
+            border-top: 5px solid #C9A227;
+            border-radius: 16px;
+            max-width: 540px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(15, 5, 35, 0.4);
+            transform: translateY(18px) scale(0.97);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .intl-modal-overlay.show .intl-modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .intl-modal-header {
+            background: linear-gradient(135deg, #1D0A3F 0%, #311663 100%);
+            color: #FFFFFF;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .intl-modal-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid rgba(201, 162, 39, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .intl-modal-title {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #FFFFFF;
+        }
+
+        .intl-modal-subtitle {
+            margin: 2px 0 0;
+            font-size: 0.8rem;
+            color: #C9A227;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .intl-modal-body {
+            padding: 24px 26px 18px;
+            color: #2D2246;
+            font-size: 1rem;
+            line-height: 1.68;
+            text-align: left;
+        }
+
+        .intl-modal-note {
+            margin-top: 14px;
+            padding: 12px 15px;
+            background: #FFF9E6;
+            border-left: 4px solid #C9A227;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: #1D0A3F;
+            font-weight: 500;
+        }
+
+        .intl-modal-footer {
+            padding: 8px 26px 24px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .intl-modal-ok-btn {
+            background: #C9A227;
+            color: #1D0A3F;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 38px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(201, 162, 39, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .intl-modal-ok-btn:hover,
+        .intl-modal-ok-btn:focus-visible {
+            background: #1D0A3F;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(29, 10, 63, 0.32);
+            outline: 2px solid #C9A227;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 576px) {
+            .intl-modal-header {
+                padding: 16px 20px;
+            }
+            .intl-modal-body {
+                padding: 18px 20px 14px;
+                font-size: 0.95rem;
+            }
+            .intl-modal-footer {
+                padding: 6px 20px 20px;
+            }
+            .intl-modal-ok-btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -3264,7 +3409,9 @@
     <!-- News Ticker -->
     <div class="news-ticker-container" id="tickerContainer">
         <div id="tickerTrack">
-            <span class="ticker-item">The 11th ICSWHMH is postponed to November 2027. • Call for Abstracts is OPEN! • Final dates for registration and submission will be announced shortly.</span>
+            <span class="ticker-item">The 11th ICSWHMH will be held on November 9, 2027. • Abstract Submission Deadline:
+                March 31, 2027 • Author Notifications: April 30, 2027 • Early Bird Registration: May 31, 2027 • Regular
+                Registration: June 30, 2027 (International) &amp; October 31, 2027 (National).</span>
         </div>
     </div>
 
@@ -3300,7 +3447,7 @@
             <div class="hero-stripes"></div>
             <div class="hero-content">
                 <div class="hero-text">
-                    <span class="hero-date">November 2027</span>
+                    <span class="hero-date">November 9, 2027</span>
                     <h1 class="hero-title">11th International Conference on Social Work in Health and Mental Health</h1>
 
                     <div class="hero-btn-group">
@@ -3349,11 +3496,22 @@
         <section class="timeline-section">
             <h2 class="timeline-header">Key Conference Dates</h2>
             <div class="timeline-instruction-box"
-                style="margin-top: 20px; margin-bottom: 40px; padding: 18px 24px; background-color: #FFF9E6; border-left: 5px solid #C9A227; border-radius: 8px; display: flex; align-items: flex-start; gap: 15px; box-shadow: 0 4px 15px rgba(201, 162, 39, 0.08);">
+                style="margin-top: 20px; margin-bottom: 16px; padding: 18px 24px; background-color: #FFF9E6; border-left: 5px solid #C9A227; border-radius: 8px; display: flex; align-items: flex-start; gap: 15px; box-shadow: 0 4px 15px rgba(201, 162, 39, 0.08);">
                 <i class="bi bi-info-circle-fill" style="color: #C9A227; font-size: 1.3rem; margin-top: 2px;"></i>
                 <div style="color: #1D0A3F; font-size: 1.05rem; line-height: 1.6; font-weight: 500; text-align: left;">
-                    <strong>Scheduling Update:</strong> Detailed milestone dates and registration schedules for the
-                    postponed conference will be announced in due course. Please check back for updates.
+                    <strong>Schedule Finalized:</strong> The 11th ICSWHMH will take place on <strong>November 9,
+                        2027</strong>.
+                    Regular registration closes on June 30, 2027 for international participants and October 31, 2027 for
+                    national participants.
+                </div>
+            </div>
+            <div class="timeline-instruction-box"
+                style="margin-top: 0; margin-bottom: 40px; padding: 20px 24px; background-color: #FFF5F5; border-left: 5px solid #C53030; border-radius: 8px; display: flex; align-items: flex-start; gap: 15px; box-shadow: 0 4px 15px rgba(197, 48, 48, 0.08);">
+                <div style="color: #1D0A3F; font-size: 1.02rem; line-height: 1.65; font-weight: 500; text-align: left;">
+                    <strong style="color: #9B2C2C; display: block; margin-bottom: 6px;">📢 Important notice for international delegates:</strong>
+                    Please complete your registration at the earliest. The organisers need your details to obtain the clearances from the Ministry of External Affairs that a conference visa requires.
+                    <br>
+                    <strong style="color: #9B2C2C;">Note:</strong> Foreign delegates applying after <strong>May 31, 2027</strong> will have to wait for ministry clearance.
                 </div>
             </div>
             <div class="timeline-container">
@@ -3366,10 +3524,10 @@
                     </div>
                 </div>
                 <!-- Item 2 -->
-                <div class="timeline-item">
+                <div class="timeline-item completed">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
+                        <span class="timeline-date">Open Now</span>
                         <span class="timeline-title">Registrations Open</span>
                     </div>
                 </div>
@@ -3377,15 +3535,15 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
-                        <span class="timeline-title">Abstracts Close</span>
+                        <span class="timeline-date">Mar 31, 2027</span>
+                        <span class="timeline-title">Abstract Submission Deadline</span>
                     </div>
                 </div>
                 <!-- Item 4 -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
+                        <span class="timeline-date">Apr 30, 2027</span>
                         <span class="timeline-title">Author Notifications</span>
                     </div>
                 </div>
@@ -3393,7 +3551,7 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
+                        <span class="timeline-date">May 31, 2027</span>
                         <span class="timeline-title">Early Bird Registration Closes</span>
                     </div>
                 </div>
@@ -3401,16 +3559,16 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
-                        <span class="timeline-title">In-Person Registration Closes</span>
+                        <span class="timeline-date">Jun 30, 2027 (Int'l)<br>Oct 31, 2027 (Nat'l)</span>
+                        <span class="timeline-title">Regular Registration Closes</span>
                     </div>
                 </div>
                 <!-- Item 7 -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
-                        <span class="timeline-date">To be announced</span>
-                        <span class="timeline-title">Conference Dates (Postponed to Nov 2027)</span>
+                        <span class="timeline-date">Nov 9, 2027</span>
+                        <span class="timeline-title">Conference Date</span>
                     </div>
                 </div>
             </div>
@@ -3428,7 +3586,7 @@
                         <p>
                             Dear Colleagues,<br>
                             I am delighted to welcome each of you as we embark on the 11th International Conference on
-                            Social Work in Health and Mental Health (11th ICSWHMH) in November 2027. This event
+                            Social Work in Health and Mental Health (11th ICSWHMH) on November 9, 2027. This event
                             takes
                             advantage of being a hybrid experience, accessible wherever you are and in the vibrant city
                             of
@@ -3711,6 +3869,19 @@
 
     <script>
         // Page Loader Logic
+        function showIntlDelegateModal() {
+            const modal = document.getElementById('intlDelegateModal');
+            const okBtn = document.getElementById('intlDelegateModalOkBtn');
+            if (!modal || !okBtn) return;
+
+            document.body.style.overflow = 'hidden';
+            modal.style.display = 'flex';
+            requestAnimationFrame(() => {
+                modal.classList.add('show');
+                okBtn.focus();
+            });
+        }
+
         window.addEventListener('load', () => {
             const loader = document.getElementById('page-loader');
             if (loader) {
@@ -3720,8 +3891,12 @@
                         loader.style.display = 'none';
                         // Remove loading class to trigger hero animations
                         document.body.classList.remove('loading');
+                        // Pop up announcement only after the site has visibly loaded
+                        setTimeout(showIntlDelegateModal, 600);
                     }, 500);
                 }, 800);
+            } else {
+                setTimeout(showIntlDelegateModal, 600);
             }
         });
 
@@ -4098,6 +4273,55 @@
                 });
             }
         });
+    </script>
+
+    <!-- Important Notice Modal for International Delegates (OK button only dismissal) -->
+    <div id="intlDelegateModal" class="intl-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="intlModalTitle" aria-describedby="intlModalDesc">
+        <div class="intl-modal-card">
+            <div class="intl-modal-header">
+                <div class="intl-modal-badge" aria-hidden="true">📢</div>
+                <div>
+                    <h2 id="intlModalTitle" class="intl-modal-title">NOTE FOR INTERNATIONAL DELEGATES</h2>
+                    <p class="intl-modal-subtitle">11th ICSWHMH 2027 • Visa Clearance Advisory</p>
+                </div>
+            </div>
+            <div id="intlModalDesc" class="intl-modal-body">
+                <p style="margin: 0;">
+                    As this is an international conference in India, the organisers must obtain clearance from the respective authorities, Govt of India (Ministry of External Affairs and the Ministry of Home Affairs), and the same will be shared with participants, which is a prerequisite for applying for conference visas.
+                </p>
+                <div class="intl-modal-note">
+                    We request international delegates to complete their registration at the earliest (before the early bird registration date - <strong>31 May 2027</strong>).
+                </div>
+            </div>
+            <div class="intl-modal-footer">
+                <button type="button" id="intlDelegateModalOkBtn" class="intl-modal-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('intlDelegateModal');
+            const okBtn = document.getElementById('intlDelegateModalOkBtn');
+            if (!modal || !okBtn) return;
+
+            // Close ONLY when user explicitly clicks the OK button
+            okBtn.addEventListener('click', () => {
+                modal.classList.remove('show');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 280);
+            });
+
+            // Block Escape key and outside backdrop clicks from closing the modal
+            document.addEventListener('keydown', (e) => {
+                if (modal.classList.contains('show') && e.key === 'Escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, true);
+        })();
     </script>
 </body>
 

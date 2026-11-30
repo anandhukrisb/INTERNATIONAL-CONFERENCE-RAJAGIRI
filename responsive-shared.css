@@ -589,10 +589,10 @@ p, span, td, th, li, label, a {
     border-top: 5px solid var(--accent-gold);
 }
 
-/* RESPONSIVE: Mobile-first single column grid */
+/* RESPONSIVE: Mobile-first single column grid with minmax(0, 1fr) overflow guard */
 .form-row {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-md);
     margin-bottom: var(--space-md);
 }
@@ -622,6 +622,8 @@ p, span, td, th, li, label, a {
     background-color: #f9f9fb;
     box-sizing: border-box;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 48px;
     -webkit-appearance: none;
     appearance: none;
@@ -654,6 +656,8 @@ select.form-control {
     background-position: right 15px center;
     background-size: 12px;
     padding-right: 40px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* RESPONSIVE: Touch-friendly checkbox */
@@ -1235,7 +1239,7 @@ select.form-control {
 @media (min-width: 768px) {
     /* RESPONSIVE: 2-column form layout */
     .form-row {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* RESPONSIVE: Receipt grid 2-col */
@@ -1269,11 +1273,11 @@ select.form-control {
 @media (min-width: 1024px) {
     /* RESPONSIVE: Wider form for 3+ column rows */
     .form-row--wide {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .form-row--quad {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .registration-form-section {
@@ -1300,6 +1304,15 @@ select.form-control {
 }
 
 @media (max-width: 479px) {
+    .main-container {
+        max-width: 100%;
+        padding-inline: 0.75rem;
+    }
+
+    .registration-form-section {
+        padding: var(--space-md);
+    }
+
     /* Single column pricing */
     .pricing-cards-container {
         grid-template-columns: 1fr;
@@ -1325,45 +1338,7 @@ select.form-control {
     }
 }
 
-/* ================================================================
-   OPTIONAL: PREFERS-COLOR-SCHEME (DARK MODE)
-   ================================================================ */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-light: #1a1a2e;
-        --text-dark: #e0e0e0;
-        --text-muted: #a0a0b0;
-        --white: #2d2d44;
-        --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    body { background-color: var(--bg-light); color: var(--text-dark); }
-
-    .form-control {
-        background-color: #2a2a3e;
-        border-color: #4a4a5e;
-        color: var(--text-dark);
-    }
-
-    .form-control:focus {
-        background-color: #33334a;
-        border-color: var(--accent-gold);
-    }
-
-    .registration-form-section,
-    .fee-guidelines-section,
-    .invoice-card,
-    .receipt-summary-box,
-    .pricing-card {
-        background-color: var(--white);
-    }
-
-    .pricing-table td { color: var(--text-muted); }
-    .pricing-table tr:nth-child(even) { background-color: rgba(255,255,255,0.03); }
-
-    .info-strip { border-color: #3a3a4e; }
-    .result-card, .fee-filter-controls { background: #2a2a3e; }
-}
+/* Print styles follow */
 
 /* ================================================================
    PRINT STYLES

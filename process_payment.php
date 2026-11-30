@@ -1747,7 +1747,7 @@ $currency = (strpos(strtolower($fetched_user['country_category']), 'india') !== 
                         <div class="receipt-grid">
                             <div class="receipt-item">
                                 <span class="receipt-label">Full Name</span>
-                                <span class="receipt-value" id="reviewName"><?= htmlspecialchars(trim(($fetched_user['first_name'] ?? '') . ' ' . ($fetched_user['middle_name'] ?? '') . ' ' . ($fetched_user['last_name'] ?? ''))) ?></span>
+                                <span class="receipt-value" id="reviewName"><?= htmlspecialchars(trim((!empty($fetched_user['designation']) ? $fetched_user['designation'] . ' ' : '') . ($fetched_user['first_name'] ?? '') . ' ' . ($fetched_user['middle_name'] ?? '') . ' ' . ($fetched_user['last_name'] ?? ''))) ?></span>
                             </div>
                             <div class="receipt-item">
                                 <span class="receipt-label">Email Address</span>
@@ -1769,6 +1769,36 @@ $currency = (strpos(strtolower($fetched_user['country_category']), 'india') !== 
                                 <span class="receipt-label">Country Category</span>
                                 <span class="receipt-value" id="reviewCountry"><?= htmlspecialchars($fetched_user['country_category'] ?? '') ?></span>
                             </div>
+                            <?php if (!empty($fetched_user['passport_number'])): ?>
+                            <div class="receipt-item">
+                                <span class="receipt-label">Passport Number</span>
+                                <span class="receipt-value" id="reviewPassport"><?= htmlspecialchars($fetched_user['passport_number']) ?></span>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (!empty($fetched_user['mode_of_presentation'])): ?>
+                            <div class="receipt-item">
+                                <span class="receipt-label">Mode of Presentation</span>
+                                <span class="receipt-value" id="reviewMode"><?= htmlspecialchars($fetched_user['mode_of_presentation']) ?></span>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (!empty($fetched_user['type_of_presentation'])): ?>
+                            <div class="receipt-item">
+                                <span class="receipt-label">Type of Presentation</span>
+                                <span class="receipt-value" id="reviewPresType"><?= htmlspecialchars($fetched_user['type_of_presentation']) ?></span>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (!empty($fetched_user['food_preference'])): ?>
+                            <div class="receipt-item">
+                                <span class="receipt-label">Food Preference</span>
+                                <span class="receipt-value" id="reviewFood"><?= htmlspecialchars($fetched_user['food_preference']) ?></span>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (!empty($fetched_user['communication_address'])): ?>
+                            <div class="receipt-item" style="grid-column: span 2;">
+                                <span class="receipt-label">Communication Address</span>
+                                <span class="receipt-value" id="reviewAddress"><?= htmlspecialchars($fetched_user['communication_address']) ?></span>
+                            </div>
+                            <?php endif; ?>
                             <div class="receipt-item" style="grid-column: span 2;">
                                 <span class="receipt-label">Selected Requirement</span>
                                 <span class="receipt-value" id="reviewRequirement"><?= htmlspecialchars($fetched_user['package'] ?? '') ?></span>

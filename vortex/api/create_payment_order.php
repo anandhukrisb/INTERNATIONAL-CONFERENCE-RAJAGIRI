@@ -73,10 +73,10 @@ if (!is_array($data)) {
 // 4. Get API credentials & Authenticate.
 // ------------------------------------------------------------
 
-$apiKey = $data['api_key'] ?? null;
+$apiKey = $data['api_key'] ?? ($_SERVER['HTTP_X_API_KEY'] ?? null);
 $apiSecret = $data['api_secret'] ?? null;
 
-if (empty($apiKey) || empty($apiSecret)) {
+if (empty($apiKey)) {
     Logger::error('Payment API request failed: Missing API credentials.');
     http_response_code(401);
     Response::error('Invalid API credentials.', [], 401);
@@ -84,7 +84,7 @@ if (empty($apiKey) || empty($apiSecret)) {
 
 try {
     $auth = new Auth();
-    $client = $auth->authenticate($apiKey, $apiSecret);
+    $client = $auth->authenticateRequest((string)$apiKey, $apiSecret !== null ? (string)$apiSecret : null, (string)$rawBody);
 
     if ($client === false) {
         Logger::error('Payment API authentication failed for provided credentials.');

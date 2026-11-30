@@ -21,7 +21,7 @@ try {
     $isRegistered = $regRow !== false;
     $paymentStatus = $isRegistered ? $regRow['payment_status'] : null;
 
-    $stmtAbs = $pdo->prepare("SELECT COUNT(*) FROM abstract_details WHERE email = :email");
+    $stmtAbs = $pdo->prepare("SELECT COUNT(*) FROM abstract_details WHERE LOWER(TRIM(email)) = LOWER(:email)");
     $stmtAbs->execute([':email' => $email]);
     $hasAbstract = $stmtAbs->fetchColumn() > 0;
 

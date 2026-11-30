@@ -106,7 +106,7 @@
             outline-offset: 3px;
         }
 
-        /* FIX: Proceed button disabled state preserved (Check Details is never disabled) */
+        /* FIX: Proceed button disabled state preserved */
         .registration-buttons-group .btn-proceed:disabled,
         .btn-reg-flow.btn-proceed:disabled {
             opacity: 0.7;
@@ -114,6 +114,66 @@
             transform: none !important;
             filter: none !important;
             box-shadow: var(--btn-shadow) !important;
+        }
+
+        /* Sticky Sidebar Check Details Button (matches Submit Abstract on Home) */
+        .sticky-sidebar-buttons {
+            position: fixed;
+            top: 170px;
+            right: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-btn {
+            display: block;
+            background-color: #C9A227;
+            color: #1D0A3F;
+            padding: 12px 20px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px 0 0 8px;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            min-width: 140px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .sticky-sidebar-buttons {
+                position: static;
+                margin: 10px auto 16px;
+                padding-inline: clamp(1rem, 3vw, 2rem);
+                max-width: min(95%, 1400px);
+                align-items: flex-end;
+            }
+
+            .sidebar-btn {
+                border-radius: 8px;
+                padding: 10px 18px;
+                font-size: 0.9rem;
+                min-width: 130px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        @media (max-width: 479px) {
+            .sticky-sidebar-buttons {
+                padding-inline: 0.75rem;
+                max-width: 100%;
+                align-items: stretch;
+            }
+
+            .sidebar-btn {
+                width: 100%;
+            }
         }
     </style>
 
@@ -123,7 +183,9 @@
 
     <floating-navbar></floating-navbar>
 
-    <!-- FIX: Floating Check Details button removed from body; moved below Proceed button in form -->
+    <div class="sticky-sidebar-buttons">
+        <a href="view_transaction.php" class="sidebar-btn" aria-label="Check existing registration details">Check Details</a>
+    </div>
 
     <main class="main-container">
 
@@ -396,7 +458,7 @@
                         </div>
                         <div class="verification-row">
                             <div class="form-group" style="margin-bottom: 0; flex: 1;">
-                                <input type="text" id="otpInput" class="form-control" placeholder="XXXXXX" maxlength="6">
+                                <input type="text" id="otpInput" class="form-control" placeholder="XXXXXX" maxlength="6" aria-label="6-digit OTP">
                             </div>
                             <button type="button" class="btn-verify" id="btnVerifyOTP" onclick="submitOTP()" style="background-color: var(--accent-gold); color: #1D0A3F;">Verify OTP</button>
                         </div>
@@ -449,13 +511,13 @@
 
                     <!-- Other Designation (Appears only if "Other" is selected) -->
                     <div class="form-row" id="otherDesignationGroup" style="display: none; transition: all 0.3s ease;">
-                        <div class="form-group" style="max-width: 50%;">
+                        <div class="form-group" id="otherDesignationFieldGroup">
                             <label for="otherDesignation" class="form-label">Please Specify Designation <span style="color: red;">*</span></label>
                             <input type="text" id="otherDesignation" name="otherDesignation" class="form-control" placeholder="Enter your designation">
                         </div>
                     </div>
 
-                    <div class="form-row">
+                    <div class="form-row form-row--wide">
                         <div class="form-group">
                             <label for="organization" class="form-label">Organization / Institution <span style="color: red;">*</span></label>
                             <input type="text" id="organization" name="organization" class="form-control"
@@ -568,6 +630,7 @@
                                 <option value="Guyana">Guyana</option>
                                 <option value="Haiti">Haiti</option>
                                 <option value="Honduras">Honduras</option>
+                                <option value="Hong Kong">Hong Kong</option>
                                 <option value="Hungary">Hungary</option>
                                 <option value="Iceland">Iceland</option>
                                 <option value="India">India</option>
@@ -703,16 +766,22 @@
                     </div>
 
                     <!-- Passport Number (Popped up if nationality is non-Indian) -->
-                    <div class="form-row" id="passportRow" style="display: none; transition: all 0.3s ease;">
-                        <div class="form-group" style="flex: 1 1 100%;">
+                    <div class="form-row" id="passportRow" style="display: none; transition: all 0.3s ease; align-items: end;">
+                        <div class="form-group">
                             <label for="passportNumber" class="form-label">Passport Number <span style="color: red;">*</span> <span style="font-size: 0.85rem; font-weight: normal; color: #64748b;">(Required for non-Indian participants)</span></label>
                             <input type="text" id="passportNumber" name="passportNumber" class="form-control" placeholder="Enter your Passport Number">
+                        </div>
+                        <div class="form-group">
+                            <div style="background-color: #FFF9E6; border-left: 4px solid var(--accent-gold); padding: 12px 15px; border-radius: 6px; min-height: 48px; display: flex; align-items: center; gap: 10px; box-sizing: border-box;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" style="color: var(--primary-purple); flex-shrink: 0;"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                                <span style="color: var(--primary-purple); font-size: 0.88rem; line-height: 1.45; font-weight: 500;">Passport details are required to obtain the Government of India clearance needed for your conference visa.</span>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Address for Communication -->
                     <div class="form-row">
-                        <div class="form-group" style="flex: 1 1 100%;">
+                        <div class="form-group" style="grid-column: 1 / -1;">
                             <label for="communicationAddress" class="form-label">Address for Communication <span style="color: red;">*</span></label>
                             <textarea id="communicationAddress" name="communicationAddress" class="form-control" rows="2" placeholder="Street address, City, State/Province, Postal Code, Country" required style="resize: vertical; min-height: 70px;"></textarea>
                         </div>
@@ -754,7 +823,7 @@
                         </div>
 
                         <div class="form-row">
-                            <div class="form-group" style="max-width: 50%;">
+                            <div class="form-group" id="foodPreferenceGroup">
                                 <label for="foodPreference" class="form-label">Food Preference <span style="color: red;">*</span></label>
                                 <select id="foodPreference" name="foodPreference" class="form-control" required>
                                     <option value="" disabled selected>Select Food Preference</option>
@@ -766,17 +835,28 @@
                     </div>
 
 
-                    <div class="checkbox-group" style="margin-bottom: 30px;">
-                        <input type="checkbox" id="terms" name="terms" required>
-                        <label for="terms" class="checkbox-label">I agree to the <a href="payment-policy.html"
-                                target="_blank" style="color: var(--primary-purple); font-weight: 600;">Terms &
-                                Conditions</a> and Payment Policy.</label>
+                    <div class="consent-checkboxes" style="margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px;">
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="infoAccuracy" name="infoAccuracy" required>
+                            <label for="infoAccuracy" class="checkbox-label">I hereby declare that all the information provided above is true and accurate to the best of my knowledge. <span style="color: red;">*</span></label>
+                        </div>
+
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms" class="checkbox-label">I agree to the <a href="payment-policy.html"
+                                    target="_blank" rel="noopener noreferrer" style="color: var(--primary-purple); font-weight: 600;">Terms &amp;
+                                    Conditions</a> and Payment Policy. <span style="color: red;">*</span></label>
+                        </div>
+
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="emailConsent" name="emailConsent">
+                            <label for="emailConsent" class="checkbox-label">I agree to allow the organizers to use my email address for future conference updates, academic events, and related communications (optional).</label>
+                        </div>
                     </div>
 
                     <!-- FIX: Normal page flow action buttons container with 12px gap -->
                     <div class="registration-buttons-group">
                         <button type="submit" class="btn-register btn-reg-flow btn-proceed">Proceed to Payment Details</button>
-                        <a href="view_transaction.php" class="btn-reg-flow btn-check-details" aria-label="Check existing registration details">Check Details</a>
                     </div>
                 </form>
             </div>
@@ -955,15 +1035,21 @@
             transactionId: ''
         };
 
+        // World Bank FY27 High-Income (Developed) countries matching dropdown options (CLASS_2026_10_08.xlsx)
         const DEVELOPED_COUNTRIES = [
-            "Andorra", "Australia", "Austria", "Belgium", "Canada", "Cyprus", 
-            "Czech Republic", "Denmark", "Estonia", "Finland", "France", 
-            "Germany", "Greece", "Hong Kong", "Iceland", "Ireland", "Israel", 
-            "Italy", "Japan", "Latvia", "Liechtenstein", "Lithuania", 
-            "Luxembourg", "Malta", "Monaco", "Netherlands", "New Zealand", 
-            "Norway", "Portugal", "San Marino", "Singapore", "Slovakia", 
-            "Slovenia", "South Korea", "Spain", "Sweden", "Switzerland", 
-            "Taiwan", "United Kingdom", "United States", "Vatican City"
+            "Andorra", "Antigua and Barbuda", "Australia", "Austria", "Bahamas",
+            "Bahrain", "Barbados", "Belgium", "Brunei", "Bulgaria", "Canada",
+            "Chile", "Costa Rica", "Croatia", "Cyprus", "Czech Republic",
+            "Denmark", "Estonia", "Finland", "France", "Germany", "Greece",
+            "Guyana", "Hong Kong", "Hungary", "Iceland", "Ireland", "Israel",
+            "Italy", "Japan", "Kuwait", "Latvia", "Liechtenstein", "Lithuania",
+            "Luxembourg", "Malta", "Monaco", "Nauru", "Netherlands", "New Zealand",
+            "Norway", "Oman", "Palau", "Panama", "Poland", "Portugal", "Qatar",
+            "Romania", "Russia", "Saint Kitts and Nevis", "San Marino",
+            "Saudi Arabia", "Seychelles", "Singapore", "Slovakia", "Slovenia",
+            "South Korea", "Spain", "Sweden", "Switzerland", "Taiwan",
+            "Trinidad and Tobago", "United Arab Emirates", "United Kingdom",
+            "United States", "Uruguay", "Vatican City"
         ];
 
         
@@ -973,7 +1059,7 @@
             const otherInput = document.getElementById('otherDesignation');
             if (otherGroup) {
                 if (desig === 'Other') {
-                    otherGroup.style.display = 'flex';
+                    otherGroup.style.display = 'grid';
                     if (otherInput) {
                         otherInput.required = true;
                         otherInput.focus();
@@ -1008,7 +1094,7 @@
                 } else {
                     cCatInput.value = 'developing';
                 }
-                if (passportRow) passportRow.style.display = 'flex';
+                if (passportRow) passportRow.style.display = 'grid';
                 if (passportInput) {
                     passportInput.required = true;
                 }
@@ -1079,8 +1165,8 @@
             const btn = document.getElementById('btnCheckEmail');
             const form = document.getElementById('registrationForm');
 
-            if (!emailVal) {
-                statusDiv.innerHTML = '<span style="color: #C53030;">⚠ Please enter an email address.</span>';
+            if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                statusDiv.innerHTML = '<span style="color: #C53030;">⚠ Please enter a valid email address.</span>';
                 statusDiv.className = 'verification-status error';
                 statusDiv.style.display = 'flex';
                 return;
@@ -1167,8 +1253,9 @@
                 btn.innerHTML = 'Verified';
 
             } catch (error) {
-                statusDiv.innerHTML = '<span style="color: #C53030;">⚠ Error checking email. Please try again later.</span>';
+                statusDiv.innerHTML = `<span style="color: #C53030;">⚠ ${error.message || 'Error checking email. Please try again later.'}</span>`;
                 statusDiv.className = 'verification-status error';
+                statusDiv.style.display = 'flex';
                 btn.disabled = false;
                 btn.innerHTML = originalBtnText;
                 console.error(error);
@@ -1379,17 +1466,22 @@
                 return;
             }
 
-            
-            const submitBtn = event.target.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = spinnerSvg + 'Checking...';
+            const infoAccuracyEl = document.getElementById('infoAccuracy');
+            if (!infoAccuracyEl || !infoAccuracyEl.checked) {
+                alert('Please confirm that the information provided is true and accurate.');
+                if (infoAccuracyEl) infoAccuracyEl.focus();
+                return;
+            }
 
-            
-            
-            
-            submitBtn.innerHTML = originalBtnText;
-            submitBtn.disabled = false;
+            const termsEl = document.getElementById('terms');
+            if (!termsEl || !termsEl.checked) {
+                alert('Please agree to the Terms & Conditions and Payment Policy.');
+                if (termsEl) termsEl.focus();
+                return;
+            }
+
+            const emailConsentEl = document.getElementById('emailConsent');
+            const emailConsentVal = (emailConsentEl && emailConsentEl.checked) ? 'yes' : 'no';
 
             
             const selectedPackageData = feeData[pType][cCat][reqIdx];
@@ -1431,6 +1523,8 @@
             registrationState.totalPrice = baseAmount;
 
             
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.innerHTML = spinnerSvg + 'Saving details...';
 
@@ -1454,13 +1548,14 @@
                 typeOfPresentation: registrationState.typeOfPresentation,
                 foodPreference: registrationState.foodPreference,
                 abstractSubmitted: status,
-                abstractEmail: status === 'yes' ? document.getElementById('verifyEmail').value.trim() : '',
+                abstractEmail: status === 'yes' ? registrationState.email : '',
+                emailConsent: emailConsentVal,
                 baseAmount: registrationState.basePrice,
                 paymentStatus: 'Not Completed'
             };
 
             
-            fetch('save_registration.php', {
+            return fetch('save_registration.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -1488,7 +1583,7 @@
             })
             .catch(error => {
                 console.error('Registration Error:', error.message);
-                alert('An error occurred while saving your registration. Please try again later.');
+                alert(error.message || 'An error occurred while saving your registration. Please try again later.');
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
             });

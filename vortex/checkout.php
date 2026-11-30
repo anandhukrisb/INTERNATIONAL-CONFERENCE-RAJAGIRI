@@ -586,6 +586,9 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
     const redirectUrl = <?= json_encode($sessionData['redirect_url']) ?>;
     const expiresAtMs = <?= strtotime($sessionData['expires_at']) * 1000 ?>;
 
+    const isSafariOrIOS = /^((?!chrome|android).)*safari/i.test(navigator.userAgent) || /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const safariCallbackUrl = new URL('api/razorpay_callback.php?session_token=' + encodeURIComponent(sessionToken), window.location.href).toString();
+
     let isRecovering = false;
     let recoveryInterval = null;
     let paymentFailedInAttempt = false;
@@ -819,6 +822,10 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
                 email: customerEmail,
                 contact: customerMobile
             },
+            ...(isSafariOrIOS ? {
+                redirect: true,
+                callback_url: safariCallbackUrl
+            } : {}),
             handler: async function (response) {
                 btn.disabled = true;
                 btn.innerHTML = '<span class="spinner"></span><span>Verifying Payment...</span>';
@@ -938,7 +945,9 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
         });
 
         try {
-            logCheckoutEvent('checkout.opened');
+            logCheckoutEvent('checkout.opened', null, {
+                checkout_mode: isSafariOrIOS ? 'redirect' : 'modal'
+            });
             rzp.open();
         } catch (openErr) {
             logCheckoutEvent('checkout.sdk_error', {

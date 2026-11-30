@@ -636,10 +636,21 @@
             }
         };
 
+        // World Bank FY27 High-Income (Developed) countries matching dropdown options (CLASS_2026_10_08.xlsx)
         const DEVELOPED_COUNTRIES = [
-            "Australia", "Canada", "France", "Germany", "Japan", 
-            "Netherlands", "New Zealand", "Singapore", "Switzerland", 
-            "United Kingdom", "United States"
+            "Andorra", "Antigua and Barbuda", "Australia", "Austria", "Bahamas",
+            "Bahrain", "Barbados", "Belgium", "Brunei", "Bulgaria", "Canada",
+            "Chile", "Costa Rica", "Croatia", "Cyprus", "Czech Republic",
+            "Denmark", "Estonia", "Finland", "France", "Germany", "Greece",
+            "Guyana", "Hong Kong", "Hungary", "Iceland", "Ireland", "Israel",
+            "Italy", "Japan", "Kuwait", "Latvia", "Liechtenstein", "Lithuania",
+            "Luxembourg", "Malta", "Monaco", "Nauru", "Netherlands", "New Zealand",
+            "Norway", "Oman", "Palau", "Panama", "Poland", "Portugal", "Qatar",
+            "Romania", "Russia", "Saint Kitts and Nevis", "San Marino",
+            "Saudi Arabia", "Seychelles", "Singapore", "Slovakia", "Slovenia",
+            "South Korea", "Spain", "Sweden", "Switzerland", "Taiwan",
+            "Trinidad and Tobago", "United Arab Emirates", "United Kingdom",
+            "United States", "Uruguay", "Vatican City"
         ];
 
         // 1. Instant Email Unlock (Zero DB check)

@@ -79,6 +79,56 @@ class ApiClient
         return false;
     }
 
+    /**
+     * Verify API Client via HMAC-SHA256 request signature without transmitting api_secret.
+     * Signature payload format: "{$timestamp}.{$rawBody}" signed with client's api_secret/test_api_secret.
+     */
+    public function verifyClientWithSignature(string $apiKey, string $timestamp, string $rawBody, string $signature)
+    {
+        if ($apiKey === '' || $signature === '' || !ctype_digit($timestamp)) {
+            Logger::error('HMAC API client auth failed: Missing or malformed headers.');
+            return false;
+        }
+
+        if (abs(time() - (int)$timestamp) > 300) {
+            Logger::error('HMAC API client auth failed: Request timestamp outside 5-minute window.');
+            return false;
+        }
+
+        $signedPayload = $timestamp . '.' . $rawBody;
+
+        $stmtLive = $this->db->prepare("SELECT id, client_name, api_key, api_secret, is_active FROM api_clients WHERE api_key = ? AND is_active = 1 LIMIT 1");
+        $stmtLive->execute([$apiKey]);
+        $client = $stmtLive->fetch();
+
+        if ($client && !empty($client['api_secret'])) {
+            $expected = hash_hmac('sha256', $signedPayload, $client['api_secret']);
+            if (hash_equals($expected, $signature)) {
+                unset($client['api_secret']);
+                $client['is_test_mode'] = 0;
+                Logger::info('API client authenticated via HMAC signature (LIVE mode). Client ID: ' . $client['id']);
+                return $client;
+            }
+        }
+
+        $stmtTest = $this->db->prepare("SELECT id, client_name, test_api_key AS api_key, test_api_secret, is_active FROM api_clients WHERE test_api_key = ? AND is_active = 1 LIMIT 1");
+        $stmtTest->execute([$apiKey]);
+        $clientTest = $stmtTest->fetch();
+
+        if ($clientTest && !empty($clientTest['test_api_secret'])) {
+            $expected = hash_hmac('sha256', $signedPayload, $clientTest['test_api_secret']);
+            if (hash_equals($expected, $signature)) {
+                unset($clientTest['test_api_secret']);
+                $clientTest['is_test_mode'] = 1;
+                Logger::info('API client authenticated via HMAC signature (TEST mode). Client ID: ' . $clientTest['id']);
+                return $clientTest;
+            }
+        }
+
+        Logger::error('HMAC API client authentication failed.');
+        return false;
+    }
+
 
     /**
      * --------------------------------------------------------

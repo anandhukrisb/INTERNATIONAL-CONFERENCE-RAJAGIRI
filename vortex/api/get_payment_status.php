@@ -37,14 +37,19 @@ if ($requestMethod !== 'POST' && $requestMethod !== 'GET') {
 // 2. Read Request Parameters
 // ------------------------------------------------------------
 
+$rawBody = '';
 if ($requestMethod === 'POST') {
-    $rawBody = file_get_contents('php://input');
+    $rawBody = (string)file_get_contents('php://input');
     $data = json_decode($rawBody, true);
 
     if (!is_array($data)) {
         $data = $_POST;
     }
 } else {
+    if (isset($_GET['api_secret'])) {
+        http_response_code(400);
+        Response::error('Do not pass api_secret in URL query parameters.', [], 400);
+    }
     $data = $_GET;
 }
 
@@ -60,14 +65,14 @@ $vortexTransactionId = $data['vortex_transaction_id'] ?? null;
 // 4. Authenticate API client
 // ------------------------------------------------------------
 
-if (empty($apiKey) || empty($apiSecret)) {
+if (empty($apiKey)) {
     Logger::error('Payment status lookup failed: Missing API credentials.');
     http_response_code(401);
     Response::error('Invalid API credentials.', [], 401);
 }
 
 $auth = new Auth();
-$client = $auth->authenticate($apiKey, $apiSecret);
+$client = $auth->authenticateRequest((string)$apiKey, $apiSecret !== null ? (string)$apiSecret : null, $rawBody);
 
 if ($client === false) {
     Logger::error('Payment status API authentication failed.');

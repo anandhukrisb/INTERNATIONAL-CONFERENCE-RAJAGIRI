@@ -4,30 +4,19 @@ header('Content-Type: application/json');
 
 // 1. Load database & environment configuration
 require_once __DIR__ . '/db.php';
-
-// Vortex Gateway Configuration
-$rawApiUrl = !empty($env['VORTEX_API_URL']) ? $env['VORTEX_API_URL'] : (getenv('VORTEX_API_URL') ?: '');
-if (empty($rawApiUrl)) {
-    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['SERVER_PORT'] ?? null) == 443;
-    $protocol = $isHttps ? 'https://' : 'http://';
-    $host = $_SERVER['HTTP_HOST'] ?? 'icswhmh.com';
-    $rawApiUrl = $protocol . $host . '/vortex/api';
-}
-
-$vortexApiUrl = rtrim($rawApiUrl, '/') . '/create_payment_order.php';
-// Safety check: ensure URL has protocol and host
-if (!preg_match('#^https?://#i', $vortexApiUrl)) {
-    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['SERVER_PORT'] ?? null) == 443;
-    $protocol = $isHttps ? 'https://' : 'http://';
-    $host = $_SERVER['HTTP_HOST'] ?? 'rpay.rajagiri.edu';
-    $vortexApiUrl = $protocol . $host . '/' . ltrim($vortexApiUrl, '/');
-}
-
-$vortexApiKey = $env['VORTEX_API_KEY'] ?? getenv('VORTEX_API_KEY') ?: '839109936a140f77e293b0c17c50173f';
-$vortexApiSecret = $env['VORTEX_API_SECRET'] ?? getenv('VORTEX_API_SECRET') ?: '0b48b7bd0f581246fc3f80130ba8c2e9';
-$vortexEventId = $env['VORTEX_EVENT_ID'] ?? getenv('VORTEX_EVENT_ID') ?: 'ICSW20261011MV3SALAS2FM';
+require_once __DIR__ . '/vortex_helper.php';
 
 try {
+    // Vortex Gateway Configuration (loaded strictly from environment, no hardcoded secrets)
+    $vortexCfg = vortexRequireConfig($env);
+    $vortexApiUrl    = vortexBuildEndpointUrl($vortexCfg['api_url'], 'create_payment_order.php');
+    $vortexApiKey    = $vortexCfg['api_key'];
+    $vortexApiSecret = $vortexCfg['api_secret'];
+    $vortexEventId   = $vortexCfg['event_id'];
+    if ($vortexEventId === '') {
+        throw new Exception("Payment gateway Event ID is not configured.");
+    }
+
     // 2. Get raw input data
     $json = file_get_contents('php://input');
     if (($json === '' || $json === false) && php_sapi_name() === 'cli') {
@@ -52,8 +41,7 @@ try {
     $currency = (strpos(strtolower($user['country_category']), 'india') !== false || strtolower($user['country_category']) === 'national') ? 'INR' : 'USD';
     
     // Determine the return URL for the user after checkout finishes
-    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['SERVER_PORT'] ?? null) == 443;
-    $protocol = $isHttps ? 'https://' : 'http://';
+    $protocol = vortexIsHttpsRequest() ? 'https://' : 'http://';
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $basePath = dirname(dirname($_SERVER['SCRIPT_NAME'])); // Back out of backend/
     
@@ -78,10 +66,9 @@ try {
         }
     }
 
-    // 3. Prepare Vortex API Request
+    // 3. Prepare Vortex API Request (api_secret omitted from JSON; sent as HMAC signature header)
     $payload = [
         'api_key' => $vortexApiKey,
-        'api_secret' => $vortexApiSecret,
         'event_id' => $vortexEventId,
         'email' => $user['email'],
         'mobile' => $mobile,
@@ -90,32 +77,11 @@ try {
         'redirect_url' => $returnUrl
     ];
     
-    // 4. Send Request via cURL
-    $ch = curl_init($vortexApiUrl);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'Content-Type: application/json',
-        'Accept: application/json'
-    ]);
-    
-    // If you don't have local SSL set up, you might need to bypass verification (for dev only)
-    if (strpos($vortexApiUrl, 'localhost') !== false) {
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    }
-    
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $err = curl_error($ch);
-    curl_close($ch);
-    
-    if ($err) {
-        throw new Exception("cURL Error: " . $err);
-    }
-    
-    $result = json_decode($response, true);
+    // 4. Send Signed Request via cURL over HTTPS
+    $curlRes = vortexSignedPost($vortexApiUrl, $payload, $vortexApiSecret);
+    $response = $curlRes['raw'];
+    $httpCode = $curlRes['http_code'];
+    $result = $curlRes['json'];
     
     if ($httpCode !== 200 || !isset($result['status']) || $result['status'] !== 'success') {
         $apiError = $result['message'] ?? "Failed to create Vortex payment order. HTTP: {$httpCode}. Response: " . strip_tags($response);

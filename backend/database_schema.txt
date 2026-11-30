@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS `user_registrations` (
     `package` VARCHAR(255) NOT NULL,
     `abstract_submitted` ENUM('yes', 'no') DEFAULT 'no',
     `abstract_email` VARCHAR(255) DEFAULT NULL,
+    `email_consent` ENUM('yes', 'no') DEFAULT 'no',
     `base_amount` DECIMAL(10, 2) NOT NULL,
     `payment_status` ENUM('Not Completed', 'Completed', 'Failed') DEFAULT 'Not Completed',
     `transaction_id` VARCHAR(100) DEFAULT NULL,

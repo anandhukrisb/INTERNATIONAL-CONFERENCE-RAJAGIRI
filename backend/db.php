@@ -17,10 +17,10 @@ if (!is_array($env) || empty($env)) {
     }
 }
 
-$host     = $env['DB_HOST'] ?? '13.200.99.214';
-$db_name  = $env['DB_NAME'] ?? 'icswhmh_db';
-$username = $env['DB_USER'] ?? 'icsw_user';
-$password = $env['DB_PASSWORD'] ?? 'Jpr75V07';
+$host     = $env['DB_HOST'] ?? getenv('DB_HOST') ?: '';
+$db_name  = $env['DB_NAME'] ?? getenv('DB_NAME') ?: '';
+$username = $env['DB_USER'] ?? getenv('DB_USER') ?: '';
+$password = $env['DB_PASSWORD'] ?? getenv('DB_PASSWORD') ?: '';
 $charset  = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db_name;charset=$charset";

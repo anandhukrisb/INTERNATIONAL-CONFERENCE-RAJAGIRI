@@ -6,6 +6,8 @@ header('Content-Type: application/json');
 ini_set('display_errors', 0);
 error_reporting(E_ALL);
 
+session_start();
+
 try {
     error_log("save_registration.php: Script started.");
     // 1. Get database connection using PDO
@@ -23,26 +25,45 @@ try {
 
     // 3. Extract variables from payload
     $designation = !empty($data['designation']) ? trim($data['designation']) : null;
-    $firstName = $data['firstName'] ?? '';
+    $firstName = trim($data['firstName'] ?? '');
     $middleName = $data['middleName'] ?? null;
-    $lastName = $data['lastName'] ?? '';
-    $email = $data['email'] ?? '';
-    $organization = $data['organization'] ?? '';
-    $phone = $data['phone'] ?? '';
+    $lastName = trim($data['lastName'] ?? '');
+    $email = trim($data['email'] ?? '');
+    $organization = trim($data['organization'] ?? '');
+    $phone = trim($data['phone'] ?? '');
     $communicationAddress = !empty($data['communicationAddress']) ? trim($data['communicationAddress']) : null;
     $dob = $data['dob'] ?? null;
-    $participantType = $data['participantType'] ?? '';
-    $countryCategory = $data['countryCategory'] ?? '';
-    $country = $data['country'] ?? 'Unknown';
+    $participantType = trim($data['participantType'] ?? '');
+    $countryCategory = trim($data['countryCategory'] ?? '');
+    $country = trim($data['country'] ?? 'Unknown');
     $passportNumber = !empty($data['passportNumber']) ? trim($data['passportNumber']) : null;
-    $package = $data['requiredPackage'] ?? '';
+    $package = trim($data['requiredPackage'] ?? '');
     $modeOfPresentation = !empty($data['modeOfPresentation']) ? trim($data['modeOfPresentation']) : null;
     $typeOfPresentation = !empty($data['typeOfPresentation']) ? trim($data['typeOfPresentation']) : null;
     $foodPreference = !empty($data['foodPreference']) ? trim($data['foodPreference']) : null;
     $abstractSubmitted = $data['abstractSubmitted'] ?? 'no';
     $abstractEmail = $data['abstractEmail'] ?? null;
+    $emailConsent = (!empty($data['emailConsent']) && strtolower(trim((string)$data['emailConsent'])) === 'yes') ? 'yes' : 'no';
     $baseAmount = $data['baseAmount'] ?? 0;
     $paymentStatus = $data['paymentStatus'] ?? 'Not Completed';
+
+    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'A valid email address is required.']);
+        exit;
+    }
+
+    if (empty($_SESSION['verified_email']) || strcasecmp(trim($_SESSION['verified_email']), $email) !== 0) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Email verification required. Please verify your email via OTP first.']);
+        exit;
+    }
+
+    if (empty($firstName) || empty($lastName) || empty($organization) || empty($phone) || empty($participantType) || empty($package)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Please complete all required registration fields.']);
+        exit;
+    }
 
     // 4. Check if the email already exists to prevent duplicate registrations and data overwriting
     $stmtCheck = $pdo->prepare("SELECT registration_id, id FROM user_registrations WHERE email = :email LIMIT 1");
@@ -75,19 +96,44 @@ try {
         } while (true);
 
         error_log("save_registration.php: Generated secure unique registration_id = $registrationId");
-        
-        $sql = "INSERT INTO user_registrations (
-            registration_id, designation, first_name, middle_name, last_name, email,
-            organization, phone, communication_address, date_of_birth, participant_category, country, passport_number, country_category,
-            package, mode_of_presentation, type_of_presentation, food_preference, abstract_submitted, abstract_email, base_amount, payment_status
-        ) VALUES (
-            :reg_id, :desig, :fname, :mname, :lname, :email,
-            :org, :phone, :comm_addr, :dob, :ptype, :country, :passport, :ccat,
-            :pkg, :mode_pres, :type_pres, :food_pref, :absub, :abemail, :baseamt, :paystat
-        )";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
+        // Ensure email_consent column exists safely (never fail registration if ALTER is unavailable)
+        $hasEmailConsentCol = false;
+        try {
+            $colStmt = $pdo->query("SHOW COLUMNS FROM user_registrations LIKE 'email_consent'");
+            if ($colStmt && $colStmt->fetch()) {
+                $hasEmailConsentCol = true;
+            } else {
+                $pdo->exec("ALTER TABLE user_registrations ADD COLUMN email_consent ENUM('yes', 'no') DEFAULT 'no' AFTER abstract_email");
+                $hasEmailConsentCol = true;
+            }
+        } catch (\Throwable $colErr) {
+            error_log("save_registration.php: Optional email_consent column check/add skipped - " . $colErr->getMessage());
+        }
+
+        if ($hasEmailConsentCol) {
+            $sql = "INSERT INTO user_registrations (
+                registration_id, designation, first_name, middle_name, last_name, email,
+                organization, phone, communication_address, date_of_birth, participant_category, country, passport_number, country_category,
+                package, mode_of_presentation, type_of_presentation, food_preference, abstract_submitted, abstract_email, email_consent, base_amount, payment_status
+            ) VALUES (
+                :reg_id, :desig, :fname, :mname, :lname, :email,
+                :org, :phone, :comm_addr, :dob, :ptype, :country, :passport, :ccat,
+                :pkg, :mode_pres, :type_pres, :food_pref, :absub, :abemail, :email_consent, :baseamt, :paystat
+            )";
+        } else {
+            $sql = "INSERT INTO user_registrations (
+                registration_id, designation, first_name, middle_name, last_name, email,
+                organization, phone, communication_address, date_of_birth, participant_category, country, passport_number, country_category,
+                package, mode_of_presentation, type_of_presentation, food_preference, abstract_submitted, abstract_email, base_amount, payment_status
+            ) VALUES (
+                :reg_id, :desig, :fname, :mname, :lname, :email,
+                :org, :phone, :comm_addr, :dob, :ptype, :country, :passport, :ccat,
+                :pkg, :mode_pres, :type_pres, :food_pref, :absub, :abemail, :baseamt, :paystat
+            )";
+        }
+
+        $params = [
             ':reg_id'    => $registrationId,
             ':desig'     => $designation,
             ':fname'     => $firstName,
@@ -110,8 +156,15 @@ try {
             ':abemail'   => $abstractEmail,
             ':baseamt'   => $baseAmount,
             ':paystat'   => $paymentStatus
-        ]);
+        ];
+        if ($hasEmailConsentCol) {
+            $params[':email_consent'] = $emailConsent;
+        }
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
         $dbId = $pdo->lastInsertId();
+        unset($_SESSION['verified_email'], $_SESSION['verified_email_time']);
         error_log("save_registration.php: Registration inserted successfully. ID: " . $dbId);
     // Send confirmation email with Registration ID using PHPMailer
     require_once __DIR__ . '/backend/PHPMailer/src/Exception.php';

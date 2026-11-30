@@ -76,6 +76,44 @@ class Auth
             return false;
         }
     }
+
+    /**
+     * Authenticate API client using HMAC-SHA256 headers when provided,
+     * falling back to api_key + api_secret for legacy integrations.
+     */
+    public function authenticateRequest(string $apiKey, ?string $apiSecret, string $rawBody)
+    {
+        $signature = $this->getHeader('HTTP_X_VORTEX_SIGNATURE', 'X-Vortex-Signature');
+        $timestamp = $this->getHeader('HTTP_X_VORTEX_TIMESTAMP', 'X-Vortex-Timestamp');
+
+        if ($signature !== '' || $timestamp !== '') {
+            try {
+                return $this->apiClient->verifyClientWithSignature($apiKey, $timestamp, $rawBody, $signature);
+            } catch (\Throwable $e) {
+                Logger::error('HMAC authentication error: ' . $e->getMessage());
+                return false;
+            }
+        }
+
+        if ($apiSecret === null || $apiSecret === '') {
+            return false;
+        }
+
+        return $this->authenticate($apiKey, $apiSecret);
+    }
+
+    private function getHeader(string $serverKey, string $headerName): string
+    {
+        $val = trim((string)($_SERVER[$serverKey] ?? ''));
+        if ($val === '' && function_exists('getallheaders')) {
+            foreach (getallheaders() as $k => $v) {
+                if (strcasecmp($k, $headerName) === 0) {
+                    return trim((string)$v);
+                }
+            }
+        }
+        return $val;
+    }
 }
 
 ?>
