@@ -163,11 +163,11 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="../dashboard.php" class="btn btn-secondary btn-sm">← Back to Dashboard</a>
     </div>
     <div class="section-body">
-        <form action="payment_details.php" method="GET" style="display: flex; gap: 12px; max-width: 700px;">
-            <input type="text" name="vortex_transaction_id" class="form-control" style="flex: 1; font-family: var(--font-mono);" 
+        <form action="payment_details.php" method="GET" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 700px;">
+            <input type="text" name="vortex_transaction_id" class="form-control" style="flex: 1 1 220px; min-width: 0; font-family: var(--font-mono);" 
                    placeholder="Enter Rpay Transaction ID (e.g. VTX_SIM_123, VTX_66E3...)" 
                    value="<?= htmlspecialchars($txnParam) ?>" required>
-            <button type="submit" class="btn btn-primary">Search Details</button>
+            <button type="submit" class="btn btn-primary" style="flex: 0 0 auto;">Search Details</button>
         </form>
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
             * You can search by Rpay Transaction ID (`VTX_...`), Database ID, Razorpay Order ID (`order_...`), Razorpay Payment ID (`pay_...`), or Customer Email.

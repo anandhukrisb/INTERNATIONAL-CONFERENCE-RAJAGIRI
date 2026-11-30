@@ -391,7 +391,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="modal-body" style="padding: 0; overflow-y: auto; flex: 1 1 0; min-height: 0;">
             
             <!-- Fragment 1: Two-Column Details -->
-            <div id="clientFragmentDetails" class="client-fragment-panel active" role="tabpanel" aria-labelledby="clientTabBtnDetails">
+            <div id="clientFragmentDetails" class="client-fragment-panel active table-responsive" role="tabpanel" aria-labelledby="clientTabBtnDetails">
                 <table class="modal-details-table">
                     <tbody>
                         <tr>

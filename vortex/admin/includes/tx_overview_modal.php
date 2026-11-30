@@ -55,7 +55,7 @@ $modalBase = isset($adminBase) ? $adminBase : '';
         <div class="modal-body" style="padding: 0; overflow-y: auto; flex: 1 1 0; min-height: 0;">
             
             <!-- Fragment 1: Two-Column Details -->
-            <div id="txFragmentDetails" class="tx-fragment-panel active" role="tabpanel" aria-labelledby="txTabBtnDetails">
+            <div id="txFragmentDetails" class="tx-fragment-panel active table-responsive" role="tabpanel" aria-labelledby="txTabBtnDetails">
                 <table class="modal-details-table">
                     <tbody>
                         <tr>

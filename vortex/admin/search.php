@@ -581,7 +581,7 @@ function highlightMatch(?string $text, string $query): string
             Enter a search term above to locate transactions, client API credentials, customer records, and university events.
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; max-width: 520px; margin: 0 auto; font-size: 0.84rem;">
+        <div class="admin-grid-2" style="gap: 14px; text-align: left; max-width: 520px; margin: 0 auto; font-size: 0.84rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 8px;">
                 <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">💳 Transactions:</strong>
                 <span style="color: #64748b;">Search by <code>VTX_...</code>, <code>pay_...</code>, <code>order_...</code>, or customer email.</span>

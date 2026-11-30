@@ -495,11 +495,11 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="section-header" style="background: var(--bg-hover); border-bottom: 1px solid var(--border-color); padding: 16px 20px;">
         <form method="GET" action="revenue.php" id="revenueFilterForm" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; width: 100%;">
             
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;">
                 <!-- Filter by Specific Event -->
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; max-width: 100%;">
                     <label for="eventFilterSelect" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">Event Campaign</label>
-                    <select name="event_id" id="eventFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; min-width: 220px; max-width: 280px;" onchange="this.form.submit()">
+                    <select name="event_id" id="eventFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; width: 100%;" onchange="this.form.submit()">
                         <option value="">All Events (₹<?= number_format($totalGrossRevenue, 2) ?>)</option>
                         <?php foreach ($eventRevenueList as $evtOption): ?>
                             <option value="<?= htmlspecialchars($evtOption['event_id']) ?>" <?= ($eventIdFilter === $evtOption['event_id']) ? 'selected' : '' ?>>
@@ -510,9 +510,9 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <!-- Filter by Payment Status -->
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; max-width: 100%;">
                     <label for="statusFilterSelect" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">Status</label>
-                    <select name="status" id="statusFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; width: 140px;" onchange="this.form.submit()">
+                    <select name="status" id="statusFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; width: 100%;" onchange="this.form.submit()">
                         <option value="SUCCESS" <?= ($statusFilter === 'SUCCESS') ? 'selected' : '' ?>>Paid (Success)</option>
                         <option value="ALL" <?= ($statusFilter === 'ALL' || $statusFilter === '') ? 'selected' : '' ?>>All Statuses</option>
                         <option value="PENDING" <?= ($statusFilter === 'PENDING') ? 'selected' : '' ?>>Pending / Unpaid</option>
@@ -522,9 +522,9 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <!-- Filter by Currency -->
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 130px; max-width: 100%;">
                     <label for="currencyFilterSelect" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">Currency</label>
-                    <select name="currency" id="currencyFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; width: 140px;" onchange="this.form.submit()">
+                    <select name="currency" id="currencyFilterSelect" class="form-control" style="font-size: 0.84rem; padding: 6px 12px; width: 100%;" onchange="this.form.submit()">
                         <option value="">All Currencies</option>
                         <option value="INR" <?= ($currencyFilter === 'INR') ? 'selected' : '' ?>>₹ INR (Domestic)</option>
                         <option value="USD" <?= ($currencyFilter === 'USD') ? 'selected' : '' ?>>$ USD (International)</option>
@@ -532,10 +532,10 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <!-- Search Input -->
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; max-width: 100%;">
                     <label for="filterSearchInput" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">Search Keywords</label>
                     <div style="position: relative;">
-                        <input type="text" name="q" id="filterSearchInput" class="form-control" placeholder="Tx ID, customer email, order ID..." value="<?= htmlspecialchars($searchQ) ?>" style="font-size: 0.84rem; padding: 6px 12px 6px 32px; width: 240px;">
+                        <input type="text" name="q" id="filterSearchInput" class="form-control" placeholder="Tx ID, customer email, order ID..." value="<?= htmlspecialchars($searchQ) ?>" style="font-size: 0.84rem; padding: 6px 12px 6px 32px; width: 100%; box-sizing: border-box;">
                         <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-gray); pointer-events: none;">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         </span>
@@ -543,13 +543,13 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <!-- Date Range Filters -->
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 125px; max-width: 100%;">
                     <label for="fromDateInput" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">From</label>
-                    <input type="date" name="from_date" id="fromDateInput" class="form-control" value="<?= htmlspecialchars($fromDate) ?>" style="font-size: 0.82rem; padding: 5px 8px; width: 130px;">
+                    <input type="date" name="from_date" id="fromDateInput" class="form-control" value="<?= htmlspecialchars($fromDate) ?>" style="font-size: 0.82rem; padding: 5px 8px; width: 100%; box-sizing: border-box;">
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 2px;">
+                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 125px; max-width: 100%;">
                     <label for="toDateInput" style="font-size: 0.74rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">To</label>
-                    <input type="date" name="to_date" id="toDateInput" class="form-control" value="<?= htmlspecialchars($toDate) ?>" style="font-size: 0.82rem; padding: 5px 8px; width: 130px;">
+                    <input type="date" name="to_date" id="toDateInput" class="form-control" value="<?= htmlspecialchars($toDate) ?>" style="font-size: 0.82rem; padding: 5px 8px; width: 100%; box-sizing: border-box;">
                 </div>
 
                 <div style="display: flex; gap: 6px; align-self: flex-end; padding-bottom: 2px;">

@@ -330,7 +330,7 @@ $exportQuery = http_build_query(array_merge($_GET, ['export' => 'csv']));
 </div>
 
 <!-- Modal: Audit Diff Viewer -->
-<div id="auditDiffModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+<div id="auditDiffModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px); padding: 12px;">
     <div style="background: #ffffff; border-radius: 12px; width: 100%; max-width: 680px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
         <div style="padding: 18px 24px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
             <div>
@@ -341,7 +341,7 @@ $exportQuery = http_build_query(array_merge($_GET, ['export' => 'csv']));
         </div>
 
         <div style="padding: 24px; overflow-y: auto; flex: 1;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="admin-grid-2" style="margin-bottom: 16px;">
                 <div>
                     <div style="font-size: 0.74rem; font-weight: 700; color: #dc2626; text-transform: uppercase; margin-bottom: 6px;">Prior State (Old Values)</div>
                     <pre id="modalOldValues" class="font-mono" style="background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px; border-radius: 6px; font-size: 0.78rem; max-height: 240px; overflow: auto; margin: 0;"></pre>

@@ -675,6 +675,30 @@
             }
         });
     })();
+
+    // Responsive Mobile Sidebar Drawer Controller
+    (function() {
+        const toggleBtn = document.getElementById('adminSidebarToggleBtn');
+        const sidebar = document.getElementById('adminSidebar');
+        const backdrop = document.getElementById('adminSidebarBackdrop');
+        if (!toggleBtn || !sidebar || !backdrop) return;
+
+        function setOpen(open) {
+            sidebar.classList.toggle('open', open);
+            backdrop.classList.toggle('open', open);
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            setOpen(!sidebar.classList.contains('open'));
+        });
+        backdrop.addEventListener('click', function() { setOpen(false); });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') setOpen(false);
+        });
+    })();
     </script>
 </body>
 </html>

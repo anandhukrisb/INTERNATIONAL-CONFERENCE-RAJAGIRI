@@ -31,7 +31,7 @@ $baseUrl = $protocol . $host . '/vortex';
 </div>
 
 <!-- API Keys Grid -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 28px;">
+<div class="portal-keys-grid">
     <!-- Live Mode Credentials -->
     <div class="card" style="margin-bottom: 0; border-top: 3px solid var(--success);">
         <div class="card-header">

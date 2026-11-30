@@ -131,7 +131,7 @@ $activeEventWebhooks = (int) ($eventCountStmt ? $eventCountStmt->fetchColumn() :
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 24px; align-items: start;">
+<div class="portal-split-grid">
     <!-- Recent Transactions Card -->
     <div class="card" style="margin-bottom: 0;">
         <div class="card-header">

@@ -55,6 +55,9 @@ if (empty($_SESSION['vortex_admin_id'])) {
         <!-- Top Navigation Bar -->
         <header class="app-topbar">
             <div class="topbar-brand">
+                <button type="button" id="adminSidebarToggleBtn" class="admin-mobile-toggle" aria-label="Toggle sidebar navigation" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
                 <a href="<?= $adminBase ?>dashboard.php" class="brand-link" style="display: inline-flex; align-items: center; text-decoration: none;">
                     <img src="<?= $adminBase ?>assets/images/rpay-logo.png" alt="Rpay Logo" class="rpay-logo rpay-logo-light" style="height: 32px; width: auto; object-fit: contain;">
                     <img src="<?= $adminBase ?>assets/images/rpay-logo-white-text.png" alt="Rpay Logo" class="rpay-logo rpay-logo-dark" style="height: 32px; width: auto; object-fit: contain; display: none;">
@@ -180,9 +183,10 @@ if (empty($_SESSION['vortex_admin_id'])) {
             </div>
         </header>
 
+        <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop" aria-hidden="true"></div>
         <div class="app-body">
             <!-- Sidebar Navigation -->
-            <aside class="app-sidebar">
+            <aside class="app-sidebar" id="adminSidebar">
                 <?php if (RBAC::can('events.create')): ?>
                 <div class="sidebar-primary-action">
                     <button type="button" class="btn-new" id="sidebarCreateEventBtn" onclick="if(typeof openEventModal === 'function') openEventModal(event);">

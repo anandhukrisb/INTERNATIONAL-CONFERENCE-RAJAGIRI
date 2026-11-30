@@ -115,7 +115,7 @@ $hasExistingPassword = !empty($currentClient['password_hash']);
     </div>
 <?php endif; ?>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; align-items: start;">
+<div class="portal-keys-grid" style="align-items: start;">
     <!-- Profile Card -->
     <div class="card" style="margin-bottom: 0;">
         <div class="card-header">
@@ -245,7 +245,7 @@ $hasExistingPassword = !empty($currentClient['password_hash']);
 
             <div style="margin-bottom: 24px;">
                 <label class="form-label" style="margin-bottom: 10px;">Event Alert Subscriptions</label>
-                <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;">
+                <div class="table-responsive" style="border: 1px solid var(--border); border-radius: var(--radius-sm);">
                     <table class="portal-table" style="margin: 0;">
                         <thead>
                             <tr>

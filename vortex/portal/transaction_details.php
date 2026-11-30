@@ -96,7 +96,7 @@ $timeline = $txn['timeline'] ?? [];
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 1.9fr 1.1fr; gap: 24px; align-items: start;">
+<div class="portal-split-grid">
     <!-- Left Column: Payment & Gateway & Timeline -->
     <div style="display: flex; flex-direction: column; gap: 24px;">
         <!-- Payment & Gateway Info Card -->
@@ -108,7 +108,7 @@ $timeline = $txn['timeline'] ?? [];
                 </h3>
             </div>
             <div class="card-body" style="padding: 20px 24px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="portal-grid-2">
                     <div>
                         <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Rpay Internal ID</div>
                         <div class="font-mono" style="font-size: 0.86rem; color: var(--text-main); margin-top: 4px;">#<?= (int)$txn['id'] ?></div>

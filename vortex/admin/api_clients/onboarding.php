@@ -716,13 +716,13 @@ Webhook Secret:${clientBundle.webhook_secret || 'N/A'}
                     </div>
                     <div class="wizard-card-body">
                         <!-- Summary Table -->
-                        <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 20px;">
+                        <div class="table-responsive" style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 20px;">
                             <div style="padding: 12px 16px; background: #fafbfc; border-bottom: 1px solid var(--border-color); font-weight: 700; font-size: 0.88rem;">
                                 Onboarding Summary
                             </div>
                             <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
                                 <tr>
-                                    <td style="padding: 10px 16px; color: var(--text-gray); width: 200px; border-bottom: 1px solid #edf2f7;">Merchant Name</td>
+                                    <td style="padding: 10px 16px; color: var(--text-gray); min-width: 120px; border-bottom: 1px solid #edf2f7;">Merchant Name</td>
                                     <td style="padding: 10px 16px; font-weight: 600; color: var(--text-dark); border-bottom: 1px solid #edf2f7;" id="rev_client_name">–</td>
                                 </tr>
                                 <tr>

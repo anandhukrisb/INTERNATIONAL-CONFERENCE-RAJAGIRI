@@ -233,7 +233,7 @@ $webhookSecret = $selectedEvent['webhook_secret'] ?? '';
                 </div>
             <?php endif; ?>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="portal-grid-2">
                 <div>
                     <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Sent Mock Payload</div>
                     <div class="code-box" style="margin-top: 0; max-height: 180px;">
@@ -251,7 +251,7 @@ $webhookSecret = $selectedEvent['webhook_secret'] ?? '';
     </div>
 <?php endif; ?>
 
-<div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start;">
+<div class="portal-split-grid">
     <!-- Settings Form -->
     <div class="card" style="margin-bottom: 0;">
         <div class="card-header">

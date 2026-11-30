@@ -44,6 +44,24 @@ function copyToClipboard(text, btnElement) {
     }
     showToast('Copied to clipboard!', 'success');
 }
+
+(function() {
+    const toggleBtn = document.getElementById('portalSidebarToggleBtn');
+    const sidebar = document.getElementById('portalSidebar');
+    const backdrop = document.getElementById('portalSidebarBackdrop');
+    if (!toggleBtn || !sidebar || !backdrop) return;
+
+    function setOpen(open) {
+        sidebar.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    toggleBtn.addEventListener('click', () => setOpen(!sidebar.classList.contains('open')));
+    backdrop.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
 </script>
 
 </body>

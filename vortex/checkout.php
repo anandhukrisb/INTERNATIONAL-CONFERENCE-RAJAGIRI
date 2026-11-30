@@ -273,6 +273,8 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
             padding: 0.75rem 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 0.95rem;
@@ -290,12 +292,15 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
         .detail-label {
             color: #ffffff;
             font-weight: 500;
+            flex-shrink: 0;
         }
 
         .detail-value {
             font-weight: 700;
             color: #ffffff;
             text-align: right;
+            overflow-wrap: anywhere;
+            max-width: 100%;
         }
 
         .btn-pay {
@@ -465,7 +470,56 @@ if ($isValid && $sessionData && ($sessionData['transaction_status'] ?? '') === '
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 0.5rem;
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 1rem 0.75rem;
+                justify-content: flex-start;
+            }
+
+            .checkout-wrapper {
+                gap: 1rem;
+            }
+
+            .checkout-card {
+                padding: 1.5rem 1.25rem;
+                border-radius: 18px;
+            }
+
+            .card-content {
+                gap: 1.25rem;
+            }
+
+            .balance-amount {
+                font-size: clamp(2rem, 8vw, 2.5rem);
+                flex-wrap: wrap;
+            }
+
+            .details-container {
+                padding: 1rem;
+            }
+
+            .detail-row {
+                font-size: 0.88rem;
+            }
+
+            .btn-pay {
+                padding: 0.95rem 1.25rem;
+                font-size: 1rem;
+                min-height: 48px;
+            }
+
+            .btn-back {
+                min-height: 44px;
+            }
+
+            .error-card, .success-card {
+                padding: 2rem 1.25rem;
+                border-radius: 16px;
+            }
         }
     </style>
 </head>

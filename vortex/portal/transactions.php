@@ -74,7 +74,7 @@ $exportQuery = http_build_query([
 <!-- Filter Box -->
 <div class="card" style="margin-bottom: 20px;">
     <div class="card-body" style="padding: 18px 20px;">
-        <form method="GET" action="transactions.php" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 120px; gap: 14px; align-items: end;">
+        <form method="GET" action="transactions.php" class="portal-filter-grid">
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-size: 0.76rem;">Search</label>
                 <input type="text" name="search" class="form-control" placeholder="Tx ID, Order, Email, Phone..." value="<?= htmlspecialchars($search) ?>" style="font-size: 0.82rem; padding: 7px 10px;">

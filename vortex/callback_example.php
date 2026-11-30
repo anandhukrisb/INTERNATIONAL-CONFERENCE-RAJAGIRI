@@ -130,6 +130,12 @@
             gap: 10px;
         }
 
+        @media (max-width: 520px) {
+            body { padding: 1rem 0.75rem; }
+            .card { padding: 1.75rem 1.25rem; border-radius: 16px; }
+            .btn-group { grid-template-columns: 1fr; }
+        }
+
         .btn {
             padding: 0.85rem 1.25rem;
             font-size: 0.95rem;

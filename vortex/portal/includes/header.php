@@ -52,9 +52,11 @@ $loginMode    = $_SESSION['vortex_client_login_mode'] ?? 'live_key';
 </head>
 <body>
 
+<div id="portalSidebarBackdrop" class="portal-backdrop" aria-hidden="true"></div>
+
 <div class="portal-layout">
     <!-- Sidebar -->
-    <aside class="portal-sidebar">
+    <aside class="portal-sidebar" id="portalSidebar">
         <div class="portal-brand">
             <a href="dashboard.php" style="display: inline-flex; align-items: center; text-decoration: none;">
                 <img src="assets/images/rpay-logo-white-text.png" alt="Rpay Logo" style="height: 30px; width: auto; object-fit: contain;">
@@ -109,6 +111,9 @@ $loginMode    = $_SESSION['vortex_client_login_mode'] ?? 'live_key';
         <!-- Topbar -->
         <header class="portal-topbar">
             <div class="topbar-left">
+                <button type="button" id="portalSidebarToggleBtn" class="portal-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
                 <h2 class="page-title"><?= htmlspecialchars($pageTitle) ?></h2>
             </div>
             <div class="topbar-right">

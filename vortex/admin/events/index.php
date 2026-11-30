@@ -499,7 +499,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="modal-body e-modal-body-scrollable">
             
             <!-- Fragment 1: Two-Column Details Overview -->
-            <div id="eFragmentDetails" class="tx-fragment-panel active" role="tabpanel" aria-labelledby="eTabBtnDetails">
+            <div id="eFragmentDetails" class="tx-fragment-panel active table-responsive" role="tabpanel" aria-labelledby="eTabBtnDetails">
                 <table class="modal-details-table">
                     <tbody>
                         <tr>
