@@ -756,10 +756,9 @@
                             <input type="hidden" id="countryCategory" name="countryCategory" value="">
                         </div>
                         <div class="form-group">
-                            <label for="requirement" class="form-label">Required Package (What requirement do you
-                                need?) <span style="color: red;">*</span></label>
+                            <label for="requirement" class="form-label">Registration Type <span style="color: red;">*</span></label>
                             <select id="requirement" name="requirement" class="form-control" required>
-                                <option value="" disabled selected>Select Package</option>
+                                <option value="" disabled selected>Select Registration Type</option>
                                 
                             </select>
                         </div>
@@ -1361,7 +1360,7 @@
             const reqSelect = document.getElementById('requirement');
 
             
-            reqSelect.innerHTML = '<option value="" disabled selected>Select Package</option>';
+            reqSelect.innerHTML = '<option value="" disabled selected>Select Registration Type</option>';
 
             if (!pType || !cCat) return;
 

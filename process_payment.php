@@ -1800,7 +1800,7 @@ $currency = (strpos(strtolower($fetched_user['country_category']), 'india') !== 
                             </div>
                             <?php endif; ?>
                             <div class="receipt-item" style="grid-column: span 2;">
-                                <span class="receipt-label">Selected Requirement</span>
+                                <span class="receipt-label">Registration Type</span>
                                 <span class="receipt-value" id="reviewRequirement"><?= htmlspecialchars($fetched_user['package'] ?? '') ?></span>
                             </div>
                         </div>

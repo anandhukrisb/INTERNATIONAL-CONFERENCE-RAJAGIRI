@@ -201,7 +201,7 @@ try {
             $message .= "- Designation: $designation\n";
         }
         $message .= "- Participant Type: $participantType\n";
-        $message .= "- Package Selected: $package\n";
+        $message .= "- Registration Type: $package\n";
         if (!empty($modeOfPresentation)) {
             $message .= "- Mode of Presentation: $modeOfPresentation\n";
         }
