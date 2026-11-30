@@ -140,12 +140,13 @@ if (empty($_SESSION['vortex_admin_id'])) {
                     <!-- Profile Dropdown Palette -->
                     <div id="userProfileDropdown" class="user-profile-dropdown" style="display: none;">
                         <div class="user-dropdown-header">
-                            <div class="user-dropdown-avatar" style="<?= !empty($_SESSION['vortex_admin_avatar_color']) ? 'background-color: ' . htmlspecialchars($_SESSION['vortex_admin_avatar_color']) . ';' : '' ?>">
+                            <div class="user-dropdown-avatar" id="dropdownAdminAvatar" style="<?= !empty($_SESSION['vortex_admin_avatar_color']) ? 'background-color: ' . htmlspecialchars($_SESSION['vortex_admin_avatar_color']) . ';' : '' ?>">
                                 <?= strtoupper(substr($_SESSION['vortex_admin_fullname'] ?? $_SESSION['vortex_admin_username'] ?? 'A', 0, 1)) ?>
                             </div>
                             <div class="user-dropdown-info">
-                                <div class="user-dropdown-name"><?= htmlspecialchars($_SESSION['vortex_admin_fullname'] ?? $_SESSION['vortex_admin_username'] ?? 'Admin') ?></div>
-                                <div class="user-dropdown-meta">@<?= htmlspecialchars($_SESSION['vortex_admin_username'] ?? 'admin') ?></div>
+                                <div class="user-dropdown-name" id="dropdownAdminName"><?= htmlspecialchars($_SESSION['vortex_admin_fullname'] ?? $_SESSION['vortex_admin_username'] ?? 'Admin') ?></div>
+                                <div class="user-dropdown-meta" id="dropdownAdminUsername">@<?= htmlspecialchars($_SESSION['vortex_admin_username'] ?? 'admin') ?></div>
+                                <div class="user-dropdown-role"><?= RBAC::getRoleBadge() ?></div>
                             </div>
                         </div>
 
@@ -164,6 +165,14 @@ if (empty($_SESSION['vortex_admin_id'])) {
                                     <span>Security &amp; Password</span>
                                 </a>
                             </li>
+                            <?php if (RBAC::can('admins.manage')): ?>
+                            <li>
+                                <a href="<?= $adminBase ?>profile.php#permissions" class="user-dropdown-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                    <span>Roles &amp; Permissions</span>
+                                </a>
+                            </li>
+                            <?php endif; ?>
                             <li>
                                 <a href="<?= $adminBase ?>audit_logs.php" class="user-dropdown-item">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -243,12 +252,6 @@ if (empty($_SESSION['vortex_admin_id'])) {
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
                             <span>Notifications</span>
                             <span id="sidebarNotifBadge" class="sidebar-badge-count" style="display: none;">0</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="<?= $adminBase ?>profile.php" class="<?= $activeNav === 'profile' ? 'active' : '' ?>">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                            <span>Admin Profile</span>
                         </a>
                     </li>
                     <li>

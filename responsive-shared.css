@@ -57,7 +57,7 @@
 }
 
 html {
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -69,7 +69,7 @@ body {
     color: var(--text-dark);
     font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100dvh;
     padding-top: var(--safe-top);
     padding-left: var(--safe-left);

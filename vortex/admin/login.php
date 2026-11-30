@@ -190,7 +190,7 @@ $loggedOut = isset($_GET['logged_out']);
             justify-content: center;
             position: relative;
             transition: background-color 0.25s ease;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* Floating Theme Toggle in top-right corner */
@@ -700,6 +700,10 @@ $loggedOut = isset($_GET['logged_out']);
 
         /* Responsive Layout Breakpoints */
         @media (max-width: 1080px) {
+            body {
+                align-items: flex-start;
+                overflow-y: auto;
+            }
             .login-split-container {
                 grid-template-columns: 1fr;
                 gap: 3.5rem;

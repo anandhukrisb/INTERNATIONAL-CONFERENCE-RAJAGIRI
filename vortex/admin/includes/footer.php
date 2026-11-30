@@ -698,6 +698,11 @@
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') setOpen(false);
         });
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024 && sidebar.classList.contains('open')) {
+                setOpen(false);
+            }
+        });
     })();
     </script>
 </body>

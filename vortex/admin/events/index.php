@@ -337,7 +337,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Events Table & Filter Card -->
 <div class="section-card">
-    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: #fafbfc;">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-hover);">
         <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-dark);">
             Configured Events (<span id="tableEventsCount"><?= count($filteredEvents) ?></span>)
         </div>

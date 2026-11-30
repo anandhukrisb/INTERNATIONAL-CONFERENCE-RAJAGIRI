@@ -69,7 +69,7 @@ function highlightMatch(?string $text, string $query): string
     margin-bottom: 24px;
 }
 .search-bar-card {
-    background: #ffffff;
+    background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 20px 24px;
@@ -80,6 +80,15 @@ function highlightMatch(?string $text, string $query): string
     display: flex;
     gap: 12px;
     align-items: center;
+}
+@media (max-width: 640px) {
+    .search-input-row {
+        flex-wrap: wrap;
+    }
+    .search-hero-input {
+        width: 100%;
+        flex: 1 1 100%;
+    }
 }
 .search-hero-input {
     flex: 1;
@@ -292,7 +301,7 @@ function highlightMatch(?string $text, string $query): string
     <?php if ($category === 'all' || $category === 'transactions'): ?>
         <?php $txItems = $searchResult['categories']['transactions']['items']; ?>
         <div class="section-card" style="margin-bottom: 24px;">
-            <div class="section-header" style="background: #fafbfc; border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="section-header" style="background: var(--bg-hover); border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span class="entity-badge entity-badge-tx">Transactions</span>
                     <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin: 0;">
@@ -408,7 +417,7 @@ function highlightMatch(?string $text, string $query): string
     <?php if ($category === 'all' || $category === 'clients'): ?>
         <?php $clientItems = $searchResult['categories']['clients']['items']; ?>
         <div class="section-card" style="margin-bottom: 24px;">
-            <div class="section-header" style="background: #fafbfc; border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="section-header" style="background: var(--bg-hover); border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span class="entity-badge entity-badge-client">Merchants</span>
                     <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin: 0;">
@@ -498,7 +507,7 @@ function highlightMatch(?string $text, string $query): string
     <?php if ($category === 'all' || $category === 'events'): ?>
         <?php $eventItems = $searchResult['categories']['events']['items']; ?>
         <div class="section-card" style="margin-bottom: 24px;">
-            <div class="section-header" style="background: #fafbfc; border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="section-header" style="background: var(--bg-hover); border-bottom: 1px solid var(--border-color); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span class="entity-badge entity-badge-event">Events</span>
                     <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin: 0;">
@@ -572,7 +581,7 @@ function highlightMatch(?string $text, string $query): string
 
 <?php else: ?>
     <!-- Initial Search Empty State -->
-    <div style="background: #ffffff; border: 1px dashed var(--border-color); border-radius: 12px; padding: 48px 24px; text-align: center; max-width: 680px; margin: 30px auto;">
+    <div style="background: var(--bg-card); border: 1px dashed var(--border-color); border-radius: 12px; padding: 48px 24px; text-align: center; max-width: 680px; margin: 30px auto;">
         <div style="font-size: 2.8rem; margin-bottom: 12px;">🔍</div>
         <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin: 0 0 8px 0;">
             Unified Cross-Entity Gateway Search
@@ -582,21 +591,21 @@ function highlightMatch(?string $text, string $query): string
         </p>
 
         <div class="admin-grid-2" style="gap: 14px; text-align: left; max-width: 520px; margin: 0 auto; font-size: 0.84rem;">
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 8px;">
+            <div style="background: var(--bg-hover); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: 8px;">
                 <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">💳 Transactions:</strong>
-                <span style="color: #64748b;">Search by <code>VTX_...</code>, <code>pay_...</code>, <code>order_...</code>, or customer email.</span>
+                <span style="color: var(--text-gray);">Search by <code>VTX_...</code>, <code>pay_...</code>, <code>order_...</code>, or customer email.</span>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 8px;">
+            <div style="background: var(--bg-hover); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: 8px;">
                 <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">🔌 Merchants:</strong>
-                <span style="color: #64748b;">Search by client name, contact email, or live/test API keys.</span>
+                <span style="color: var(--text-gray);">Search by client name, contact email, or live/test API keys.</span>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 8px;">
+            <div style="background: var(--bg-hover); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: 8px;">
                 <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">🎟️ Events:</strong>
-                <span style="color: #64748b;">Search by event name, event code, or academic department.</span>
+                <span style="color: var(--text-gray);">Search by event name, event code, or academic department.</span>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 8px;">
+            <div style="background: var(--bg-hover); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: 8px;">
                 <strong style="color: var(--text-dark); display: block; margin-bottom: 2px;">⚡ Keyboard Shortcut:</strong>
-                <span style="color: #64748b;">Press <kbd style="background: #e2e8f0; padding: 1px 4px; border-radius: 3px;">Ctrl+K</kbd> from any admin page.</span>
+                <span style="color: var(--text-gray);">Press <kbd style="background: var(--bg-gray); border: 1px solid var(--border-color); padding: 1px 4px; border-radius: 3px;">Ctrl+K</kbd> from any admin page.</span>
             </div>
         </div>
     </div>

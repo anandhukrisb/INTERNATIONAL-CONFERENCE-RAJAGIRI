@@ -651,6 +651,14 @@ require_once __DIR__ . '/includes/header.php';
 }
 
 @media (max-width: 640px) {
+    .hire-main-card {
+        padding: 18px 16px 24px;
+    }
+
+    .hire-tabs-bar {
+        gap: 20px;
+    }
+
     .hire-form-grid {
         grid-template-columns: 1fr;
     }
@@ -1308,7 +1316,7 @@ require_once __DIR__ . '/includes/header.php';
                 <p style="font-size: 0.9rem; color: var(--text-dark); margin-bottom: 12px;">
                     Diagnostic tokens allow testing gateway endpoints with admin authorization directly via <code>curl</code> or Postman without browser cookies.
                 </p>
-                <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:12px 16px; font-family:var(--font-mono); font-size:0.85rem; color:#202124;">
+                <div style="background:var(--bg-main); border:1px solid var(--border-color); border-radius:8px; padding:12px 16px; font-family:var(--font-mono); font-size:0.85rem; color:var(--text-dark); overflow-x:auto;">
                     curl -X GET "https://icswhmh.com/api/payment_status.php?vortex_transaction_id=VTX_..." \<br>
                     &nbsp;&nbsp;-H "Authorization: Bearer <span id="tokenPlaceholderDisplay">vtx_diag_example_token_click_generate_above</span>"
                 </div>
@@ -1867,8 +1875,8 @@ document.querySelectorAll('.profile-tab-btn').forEach(btn => {
     });
 });
 
-// Activate tab from URL hash on load
-window.addEventListener('DOMContentLoaded', () => {
+// Activate tab from URL hash on load and hash changes
+function activateTabFromHash() {
     const hash = window.location.hash;
     if (hash) {
         const cleanHash = hash.replace('#', '');
@@ -1877,7 +1885,9 @@ window.addEventListener('DOMContentLoaded', () => {
             targetBtn.click();
         }
     }
-});
+}
+window.addEventListener('DOMContentLoaded', activateTabFromHash);
+window.addEventListener('hashchange', activateTabFromHash);
 
 // --- Password Visibility Toggle ---
 function togglePasswordVisibility(inputId, btn) {
@@ -2097,7 +2107,7 @@ if (editProfileFormEl) {
                 const cardHex = document.getElementById('cardAvatarHex');
                 if (cardHex) cardHex.innerText = d.avatar_color;
 
-                // Also update topbar avatar and name if present
+                // Also update topbar avatar, name, and dropdown header if present
                 const topbarAvatar = document.querySelector('.topbar-actions .user-avatar');
                 if (topbarAvatar) {
                     topbarAvatar.style.backgroundColor = d.avatar_color;
@@ -2106,6 +2116,19 @@ if (editProfileFormEl) {
                 const topbarName = document.querySelector('.topbar-actions .user-name');
                 if (topbarName) {
                     topbarName.innerText = d.full_name || d.username;
+                }
+                const dropdownAvatar = document.getElementById('dropdownAdminAvatar');
+                if (dropdownAvatar) {
+                    dropdownAvatar.style.backgroundColor = d.avatar_color;
+                    dropdownAvatar.innerText = d.initial;
+                }
+                const dropdownName = document.getElementById('dropdownAdminName');
+                if (dropdownName) {
+                    dropdownName.innerText = d.full_name || d.username;
+                }
+                const dropdownUser = document.getElementById('dropdownAdminUsername');
+                if (dropdownUser) {
+                    dropdownUser.innerText = '@' + d.username;
                 }
             } else {
                 showToast(data.message || 'Failed to update profile.', 'error');

@@ -18,7 +18,7 @@ $buildTxUrl = function($p) {
 ?>
 
 <div class="section-card" id="transactions-component">
-    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: #fafbfc;">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-hover);">
         <h2 style="font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin: 0; display: flex; align-items: center; gap: 8px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary-blue);"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
             <?= htmlspecialchars($tableTitle ?? 'Recent Transactions') ?>
@@ -133,7 +133,7 @@ $buildTxUrl = function($p) {
 
         <!-- Transactions Pagination Bar -->
         <?php if (!empty($txTotalCount) && $txTotalCount > 0): ?>
-            <div class="pagination-wrapper" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); background: #fafbfc; flex-wrap: wrap; gap: 10px;">
+            <div class="pagination-wrapper" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); background: var(--bg-hover); flex-wrap: wrap; gap: 10px;">
                 <div class="pagination-info" style="font-size: 0.82rem; color: var(--text-gray);">
                     Showing <strong><?= (int)$fromTx ?>–<?= (int)$toTx ?></strong> of <strong><?= number_format($txTotalCount) ?></strong> transactions
                     <span style="color: var(--border-color); margin: 0 4px;">•</span>
