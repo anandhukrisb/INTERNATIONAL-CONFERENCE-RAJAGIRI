@@ -80,6 +80,139 @@
             text-align: justify;
         }
 
+        /* ================= MODERATE ACCOMMODATION CALLOUT ================= */
+        .moderate-accommodation-box {
+            position: relative;
+            background: #FFFFFF;
+            border-left: 5px solid #C9A227;
+            border-radius: clamp(10px, 1.5vw, 14px);
+            box-shadow: 0 8px 24px rgba(29, 10, 63, 0.08);
+            padding: clamp(16px, 3vw, 24px) clamp(52px, 6vw, 60px) clamp(16px, 3vw, 24px) clamp(16px, 3vw, 24px);
+            margin-top: clamp(18px, 3vw, 25px);
+            margin-bottom: clamp(16px, 2.5vw, 24px);
+            text-align: left;
+            width: 100%;
+            box-sizing: border-box;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .moderate-accommodation-box.is-closing {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        .moderate-close-btn {
+            position: absolute;
+            top: clamp(8px, 1.5vw, 12px);
+            right: clamp(8px, 1.5vw, 12px);
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #1D0A3F;
+            font-size: 1.65rem;
+            line-height: 1;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .moderate-close-btn:hover {
+            background-color: rgba(29, 10, 63, 0.08);
+            color: #C9A227;
+            transform: scale(1.08);
+        }
+
+        .moderate-close-btn:focus-visible {
+            outline: 2px solid #1D0A3F;
+            outline-offset: 2px;
+        }
+
+        .moderate-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: clamp(12px, 2vw, 16px);
+        }
+
+        .moderate-text {
+            width: 100%;
+            min-width: 0;
+            font-size: clamp(0.95rem, 1.1vw + 0.65rem, 1.1rem);
+            color: #1D0A3F;
+            font-weight: 500;
+            margin: 0;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+        }
+
+        .moderate-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-opt-in {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 130px;
+            padding: clamp(10px, 1.5vw, 12px) clamp(24px, 3vw, 32px);
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 0.5vw + 0.8rem, 1rem);
+            text-decoration: none;
+            cursor: pointer;
+            background-color: #C9A227;
+            color: #1D0A3F;
+            border: 2px solid #C9A227;
+            white-space: nowrap;
+            box-sizing: border-box;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-opt-in:hover {
+            background-color: #1D0A3F;
+            color: #C9A227;
+            border-color: #1D0A3F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(29, 10, 63, 0.18);
+        }
+
+        .btn-opt-in:focus-visible {
+            outline: 3px solid #1D0A3F;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 576px) {
+            .moderate-content {
+                align-items: stretch;
+            }
+
+            .moderate-actions {
+                width: 100%;
+            }
+
+            .btn-opt-in {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .moderate-accommodation-box,
+            .moderate-close-btn,
+            .btn-opt-in {
+                transition: none;
+            }
+        }
+
         /* ================= GRID ================= */
         .hotels-grid {
             display: grid;
@@ -778,6 +911,21 @@
     <!-- Hotels Title Section -->
     <div class="hotels-title-section">
         <h2 id="pageTitle">Accommodation</h2>
+
+        <!-- Moderate Accommodation Notice (First Paragraph) -->
+        <div class="moderate-accommodation-box" id="moderateAccommodationBox" role="region" aria-label="Moderate Accommodation Notice">
+            <button type="button" class="moderate-close-btn" aria-label="Close notice" onclick="closeModerateAccommodation()">&times;</button>
+            <div class="moderate-content">
+                <p class="moderate-text">
+                    We will provide moderate accommodation for delegates attending the conference. Please opt in below if you would like to avail of this option.
+                </p>
+                <div class="moderate-actions">
+                    <!-- TODO: Replace with your actual Google Form URL -->
+                    <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener noreferrer" class="btn-opt-in">Opt In</a>
+                </div>
+            </div>
+        </div>
+
         <p class="intro-text">
             To ensure a comfortable stay for our delegates, the Organising Committee of the 11th International
             Conference on Social Work in Health and Mental Health has partnered with premier hotels near the Rajagiri
@@ -1186,6 +1334,15 @@
                     document.getElementById('modalMap').src = ''; // Stop map loading
                 }, 500);
             }
+        }
+
+        function closeModerateAccommodation() {
+            const box = document.getElementById('moderateAccommodationBox');
+            if (!box) return;
+            box.classList.add('is-closing');
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 250);
         }
     </script>
 </body>
