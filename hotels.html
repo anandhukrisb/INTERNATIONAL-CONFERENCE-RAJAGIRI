@@ -138,15 +138,37 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: clamp(12px, 2vw, 16px);
+            gap: clamp(10px, 1.8vw, 14px);
+        }
+
+        .moderate-title {
+            width: 100%;
+            min-width: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.1rem, 1.3vw + 0.7rem, 1.35rem);
+            font-weight: 700;
+            color: #1D0A3F;
+            margin: 0;
+            line-height: 1.35;
+            overflow-wrap: break-word;
         }
 
         .moderate-text {
             width: 100%;
             min-width: 0;
-            font-size: clamp(0.95rem, 1.1vw + 0.65rem, 1.1rem);
-            color: #1D0A3F;
-            font-weight: 500;
+            font-size: clamp(0.92rem, 0.9vw + 0.65rem, 1.04rem);
+            color: #2D3436;
+            font-weight: 400;
+            margin: 0;
+            line-height: 1.65;
+            overflow-wrap: break-word;
+        }
+
+        .moderate-note {
+            width: 100%;
+            min-width: 0;
+            font-size: clamp(0.88rem, 0.7vw + 0.65rem, 0.98rem);
+            color: #555;
             margin: 0;
             line-height: 1.6;
             overflow-wrap: break-word;
@@ -155,6 +177,7 @@
         .moderate-actions {
             display: flex;
             align-items: center;
+            margin-top: 4px;
         }
 
         .btn-opt-in {
@@ -913,11 +936,19 @@
         <h2 id="pageTitle">Accommodation</h2>
 
         <!-- Moderate Accommodation Notice (First Paragraph) -->
-        <div class="moderate-accommodation-box" id="moderateAccommodationBox" role="region" aria-label="Moderate Accommodation Notice">
+        <div class="moderate-accommodation-box" id="moderateAccommodationBox" role="region" aria-label="Accommodation (limited, first come first served)">
             <button type="button" class="moderate-close-btn" aria-label="Close notice" onclick="closeModerateAccommodation()">&times;</button>
             <div class="moderate-content">
+                <h3 class="moderate-title">Accommodation (limited, first come first served)</h3>
                 <p class="moderate-text">
-                    We will provide moderate accommodation for delegates attending the conference. Please opt in below if you would like to avail of this option.
+                    <!-- TODO: Replace [₹___ / USD ___ per night] with the actual accommodation charge -->
+                    A limited number of modest rooms near the venue are available to registered delegates at [&#8377;___ / USD ___ per night]. Rooms are allotted on a first-come, first-served basis in the order requests are received.
+                </p>
+                <p class="moderate-text">
+                    <strong style="color: #1D0A3F;">How it works:</strong> Complete your conference registration first &rarr; Submit the accommodation request form using your Registration ID &rarr; We will email you an allotment with payment details &rarr; Pay within 7 days to confirm your room.
+                </p>
+                <p class="moderate-note">
+                    <strong style="color: #1D0A3F;">Please note:</strong> the accommodation charge is separate from the conference registration fee and is not included in it. Submitting the form does not guarantee a room.
                 </p>
                 <div class="moderate-actions">
                     <!-- TODO: Replace with your actual Google Form URL -->
