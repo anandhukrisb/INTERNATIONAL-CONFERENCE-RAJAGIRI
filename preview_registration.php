@@ -1,588 +1,911 @@
-<?php
-/**
- * preview_registration.php
- * Standalone Client Demo & Preview Mode
- * ZERO Database Connections - Safe for testing and client review.
- */
-?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration Preview (Demo Mode) - ICSWHMH 2027</title>
+    <!-- RESPONSIVE: viewport with safe area support for notched devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Registration Preview - ICSWHMH 2027</title>
     <link rel="icon" type="image/x-icon"
         href="https://res.cloudinary.com/dswfp5fwx/image/upload/v1778131826/Favicon-192_hdltam.ico">
 
     <script src="navbar.js" defer></script>
     <script src="footer.js" defer></script>
 
-    <!-- Google Fonts -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
 
+    <!-- RESPONSIVE: Shared responsive CSS replaces all inline styles -->
+    <link rel="stylesheet" href="responsive-shared.css">
+
+    <!-- FIX: Registration Action Buttons (Unified Consistent Styling) Styles -->
     <style>
-        /* ================= GLOBAL STYLES ================= */
-        :root {
-            --primary-purple: #1D0A3F;
-            --accent-gold: #C9A227;
-            --bg-light: #FDFBF7;
-            --text-dark: #2D3436;
-            --text-muted: #555;
-            --white: #ffffff;
-            --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-        }
+        /* FIX: CSS Custom Properties & shared layout for Registration Action Buttons */
+        .registration-buttons-group {
+            --btn-bg: var(--accent-gold, #C9A227);
+            --btn-text: var(--primary-purple, #1D0A3F);
+            --btn-border: var(--accent-gold, #C9A227);
+            --btn-shadow: 0 4px 15px rgba(201, 162, 39, 0.25);
+            --btn-hover-shadow: 0 6px 20px rgba(201, 162, 39, 0.35);
+            --btn-focus-outline: var(--primary-purple, #1D0A3F);
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* FIX: 12px gap between the two buttons */
             width: 100%;
+            margin-top: 25px;
+            align-items: center;
         }
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .main-container {
-            max-width: 95%;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Demo Mode Top Banner */
-        .demo-mode-banner {
-            background: linear-gradient(90deg, #1D0A3F, #311368);
-            color: #C9A227;
-            padding: 12px 20px;
-            text-align: center;
-            font-size: 0.95rem;
-            font-weight: 600;
-            border-bottom: 2px solid #C9A227;
-            position: sticky;
-            top: 0;
-            z-index: 99999;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        /* FIX: Unified shared styling for both Proceed and Check Details buttons */
+        .registration-buttons-group .btn-reg-flow,
+        .btn-reg-flow.btn-proceed,
+        .btn-reg-flow.btn-check-details {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-        }
-
-        .demo-mode-badge {
-            background: #C9A227;
-            color: #1D0A3F;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* ================= TITLE SECTION ================= */
-        .title-section {
-            margin-top: 140px;
-            margin-bottom: 40px;
-        }
-
-        #pageTitle {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 48px; /* FIX: Touch-friendly (at least 44px touch height) */
+            padding: 14px 28px;
+            border-radius: 50px;
             font-family: 'Outfit', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            text-transform: uppercase;
+            font-size: var(--fs-base, 1rem);
+            font-weight: 600;
+            text-transform: capitalize;
+            letter-spacing: normal;
+            text-decoration: none;
+            text-align: center;
+            box-sizing: border-box;
+            cursor: pointer;
+            margin: 0 !important;
+            background-color: var(--btn-bg) !important;
+            color: var(--btn-text) !important;
+            border: 2px solid var(--btn-border) !important;
+            box-shadow: var(--btn-shadow);
             position: relative;
-            display: inline-block;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
         }
 
-        #pageTitle::after {
-            content: "";
-            display: block;
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent-gold);
-            margin-top: 10px;
-            border-radius: 2px;
+        /* FIX: Suppress inherited ::before circle background animation for unified look */
+        .registration-buttons-group .btn-reg-flow::before {
+            display: none !important;
+            content: none !important;
         }
 
-        .intro-text {
-            font-size: 1.15rem;
-            margin-bottom: 30px;
-            color: var(--text-muted);
-            max-width: 100%;
-            text-align: justify;
+        /* FIX: Unified hover style - slightly darker gold (brightness 0.94) + subtle lift */
+        .registration-buttons-group .btn-reg-flow:hover:not(:disabled),
+        .btn-reg-flow.btn-proceed:hover:not(:disabled),
+        .btn-reg-flow.btn-check-details:hover {
+            filter: brightness(0.94);
+            transform: translateY(-2px);
+            box-shadow: var(--btn-hover-shadow);
+            color: var(--btn-text) !important;
+            text-decoration: none;
         }
 
-        /* ================= REGISTRATION FORM SECTION ================= */
-        .registration-form-section {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: var(--shadow);
-            margin-bottom: 80px;
-            border: 1px solid #E2E8F0;
+        /* FIX: Unified active click feedback */
+        .registration-buttons-group .btn-reg-flow:active:not(:disabled),
+        .btn-reg-flow.btn-proceed:active:not(:disabled),
+        .btn-reg-flow.btn-check-details:active {
+            transform: translateY(0);
+            filter: brightness(0.90);
+            box-shadow: var(--btn-shadow);
         }
 
-        .form-row {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
+        /* FIX: High-contrast focus-visible outline against the gold button (7.47:1 contrast ratio) */
+        .registration-buttons-group .btn-reg-flow:focus-visible,
+        .btn-reg-flow:focus-visible {
+            outline: 3px solid var(--btn-focus-outline);
+            outline-offset: 3px;
         }
 
-        .form-group {
-            flex: 1;
+        /* FIX: Proceed button disabled state preserved */
+        .registration-buttons-group .btn-proceed:disabled,
+        .btn-reg-flow.btn-proceed:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+            filter: none !important;
+            box-shadow: var(--btn-shadow) !important;
+        }
+
+        /* Sticky Sidebar Check Details Button (matches Submit Abstract on Home) */
+        .sticky-sidebar-buttons {
+            position: fixed;
+            top: 170px;
+            right: 0;
+            z-index: 9999;
             display: flex;
             flex-direction: column;
+            gap: 15px;
         }
 
-        .form-label {
+        .sidebar-btn {
+            display: block;
+            background-color: #C9A227;
+            color: #1D0A3F;
+            padding: 12px 20px;
             font-family: 'Outfit', sans-serif;
             font-weight: 600;
-            color: var(--primary-purple);
-            margin-bottom: 8px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px 0 0 8px;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
             font-size: 0.95rem;
-        }
-
-        .form-control {
-            padding: 12px 15px;
-            border: 2px solid #CBD5E0;
-            border-radius: 8px;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            color: var(--text-dark);
-            background-color: #F8FAFC;
-            transition: all 0.3s ease;
-        }
-
-        .form-control::placeholder {
-            color: #A0AEC0;
-            opacity: 1;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-purple);
-            box-shadow: 0 0 0 3px rgba(29, 10, 63, 0.1);
-            background-color: #fff;
-        }
-
-        select.form-control {
-            cursor: pointer;
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231D0A3F' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 15px center;
-            background-size: 14px;
-            padding-right: 40px;
-        }
-
-        .btn-register {
-            display: inline-block;
-            background-color: var(--accent-gold);
-            color: #1D0A3F;
-            padding: 15px 40px;
-            border-radius: 50px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 2px solid var(--accent-gold);
-            cursor: pointer;
-            transition: all 0.3s ease;
+            min-width: 140px;
             position: relative;
             overflow: hidden;
             z-index: 1;
         }
 
-        .btn-register::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: var(--primary-purple);
-            z-index: -1;
-            transition: clip-path 0.4s ease;
-            clip-path: circle(0% at 0 50%);
-        }
-
-        .btn-register:hover::before {
-            clip-path: circle(150% at 0 50%);
-        }
-
-        .btn-register:hover {
-            transform: translateY(-3px);
-            color: var(--accent-gold);
-            box-shadow: 0 10px 20px rgba(29, 10, 63, 0.2);
-        }
-
-        /* Checkbox Group */
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 25px;
-            margin-bottom: 30px;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: var(--primary-purple);
-            cursor: pointer;
-        }
-
-        .checkbox-label {
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            cursor: pointer;
-        }
-
-        /* Locked Form State */
-        .locked-form-overlay {
-            opacity: 0.4;
-            pointer-events: none;
-            filter: grayscale(80%);
-            transition: all 0.4s ease;
-            user-select: none;
-        }
-
-        .email-verification-box {
-            background: #F8FAFC;
-            border: 2px solid var(--accent-gold);
-            border-radius: 10px;
-            padding: 25px 30px;
-            margin-bottom: 30px;
-        }
-
-        .email-verification-box h4 {
-            font-family: 'Outfit', sans-serif;
-            color: var(--primary-purple);
-            font-size: 1.25rem;
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-
-        .verification-row {
-            display: flex;
-            gap: 15px;
-            align-items: flex-end;
-            margin-top: 15px;
-        }
-
-        .btn-verify {
-            background-color: var(--primary-purple);
-            color: var(--white);
-            border: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .btn-verify:hover {
-            background-color: var(--accent-gold);
-            color: #1D0A3F;
-            transform: translateY(-2px);
-        }
-
-        .verification-status {
-            margin-top: 15px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 15px;
-            border-radius: 6px;
-        }
-
-        .verification-status.success {
-            background-color: #DEF7EC;
-            color: #03543F;
-            border: 1px solid #BCF0DA;
-            display: flex;
-        }
-
-        .verification-status.error {
-            background-color: #FDE8E8;
-            color: #9B1C1C;
-            border: 1px solid #FBD5D5;
-            display: flex;
-        }
-
-        @media (max-width: 768px) {
-            .form-row {
-                flex-direction: column;
-                gap: 15px;
+        @media (max-width: 1024px) {
+            .sticky-sidebar-buttons {
+                position: static;
+                margin: 10px auto 16px;
+                padding-inline: clamp(1rem, 3vw, 2rem);
+                max-width: min(95%, 1400px);
+                align-items: flex-end;
             }
 
-            .verification-row {
-                flex-direction: column;
+            .sidebar-btn {
+                border-radius: 8px;
+                padding: 10px 18px;
+                font-size: 0.9rem;
+                min-width: 130px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        @media (max-width: 479px) {
+            .sticky-sidebar-buttons {
+                padding-inline: 0.75rem;
+                max-width: 100%;
                 align-items: stretch;
             }
 
-            .registration-form-section {
-                padding: 20px;
+            .sidebar-btn {
+                width: 100%;
             }
         }
     </style>
+
 </head>
 
 <body>
-    <!-- Top Demo Banner -->
-    <div class="demo-mode-banner">
-        <span class="demo-mode-badge">Client Demo</span>
-        <span>🔬 PREVIEW MODE (Zero Database Connection) — Enter any email below to instantly unlock all registration fields and test the flow!</span>
-    </div>
 
-    <!-- Main Navigation Bar -->
-    <main-navbar></main-navbar>
+    <floating-navbar></floating-navbar>
+
+    <div class="sticky-sidebar-buttons">
+        <a href="#" onclick="alert('Preview Mode: Existing registration lookup is disabled because no database is connected.'); return false;" class="sidebar-btn" aria-label="Check existing registration details">Check Details</a>
+    </div>
 
     <main class="main-container">
 
         <div class="title-section">
-            <h1 id="pageTitle">Conference Registration Preview</h1>
-            <p class="intro-text" style="margin-top: 20px;">
-                Welcome to the interactive preview of the <strong>ICSWHMH 2027</strong> registration system. 
-                This sandbox environment allows you to test the complete registration form, dynamic country-based passport popups, designation dropdown, participation modes, and the payment review step without saving records to the database.
-            </p>
+            <h2 id="pageTitle">REGISTRATION</h2>
         </div>
 
-        <section class="registration-form-section">
-
-            <!-- STEP 1: Email Unlock Sandbox -->
-            <div class="email-verification-box" id="emailCheckSection">
-                <h4>Step 1: Enter Any Email to Unlock Registration</h4>
-                <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0;">
-                    In this preview, entering any test email address instantly unlocks all registration fields. No verification email or database check will be executed.
-                </p>
-
-                <div class="verification-row">
-                    <div class="form-group" style="margin-bottom: 0; flex: 1;">
-                        <label for="checkEmail" class="form-label">Email Address <span style="color: red;">*</span></label>
-                        <input type="email" id="checkEmail" class="form-control" placeholder="e.g. attendee@example.com or any test email">
-                    </div>
-                    <button type="button" class="btn-verify" id="btnCheckEmail" onclick="unlockFormPreview()">Unlock Form</button>
-                </div>
-
-                <div id="initialCheckStatus" class="verification-status"></div>
+        
+        <section class="fee-guidelines-section" style="display: none !important;">
+            <h2 class="section-header" style="text-align: center; margin-bottom: 30px;">FEE GUIDELINES</h2>
+            <div class="fee-toggle-container">
+                <button class="fee-toggle-btn active" id="btn-view-all" onclick="showFeeTab('all')">View All
+                    Fees</button>
+                <button class="fee-toggle-btn" id="btn-filter" onclick="showFeeTab('filter')">Find My Fee</button>
             </div>
 
-            <!-- STEP 2: The Main Registration Form (Locked initially) -->
-            <p style="color: red; font-size: 0.9em; margin-bottom: 15px;">* Fields are mandatory</p>
-            <form id="registrationForm" onsubmit="submitRegistrationPreview(event)" class="locked-form-overlay">
+            
+            <div id="fee-view-all" class="fee-tab-content active">
 
-                <!-- Row 1: Designation (Dropdown on left), First Name, Middle Name, Last Name -->
-                <div class="form-row">
-                    <div class="form-group" style="flex: 1;">
-                        <label for="designation" class="form-label">Designation <span style="color: red;">*</span></label>
-                        <select id="designation" name="designation" class="form-control" onchange="handleDesignationChange()" required>
-                            <option value="" disabled selected>Select Designation</option>
-                            <option value="Professor">Professor</option>
-                            <option value="Associate Professor">Associate Professor</option>
-                            <option value="Assistant Professor">Assistant Professor</option>
-                            <option value="Dr. / Researcher">Dr. / Researcher</option>
-                            <option value="Research Scholar">Research Scholar</option>
-                            <option value="Postdoctoral Fellow">Postdoctoral Fellow</option>
-                            <option value="Dean / Director / Principal">Dean / Director / Principal</option>
-                            <option value="Lecturer / Senior Lecturer">Lecturer / Senior Lecturer</option>
-                            <option value="Field Practitioner / Consultant">Field Practitioner / Consultant</option>
-                            <option value="Student">Student</option>
-                            <option value="Other">Other</option>
+                <h3 class="fee-table-title"
+                    style="text-align: center; margin-bottom: 30px; font-size: 1.6rem; font-weight: 700;">General
+                    Registration</h3>
+                <div class="pricing-cards-container">
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developed Countries</div>
+                            <div class="pricing-main-price">350 USD</div>
+                            <div class="pricing-main-label">Early Bird Registration</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Regular</span>
+                                <span class="pricing-feature-value">400 USD</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Spot Registration</span>
+                                <span class="pricing-feature-value">500 USD</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded/Live)</span>
+                                <span class="pricing-feature-value">250 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card accent">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developing Countries</div>
+                            <div class="pricing-main-price">220 USD</div>
+                            <div class="pricing-main-label">Early Bird Registration</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Regular</span>
+                                <span class="pricing-feature-value">250 USD</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Spot Registration</span>
+                                <span class="pricing-feature-value">300 USD</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded/Live)</span>
+                                <span class="pricing-feature-value">175 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">National (India)</div>
+                            <div class="pricing-main-price">3,000 INR</div>
+                            <div class="pricing-main-label">Early Bird Registration</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Regular</span>
+                                <span class="pricing-feature-value">3,500 INR</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Spot Registration</span>
+                                <span class="pricing-feature-value">4,500 INR</span>
+                            </li>
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded/Live)</span>
+                                <span class="pricing-feature-value">2,000 INR</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="fee-table-title"
+                    style="text-align: center; margin-top: 40px; margin-bottom: 30px; font-size: 1.6rem; font-weight: 700;">
+                    PhD Scholars <span
+                        style="font-size: 1.05rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 5px;">(One-day
+                        Colloquium)</span></h3>
+                <div class="pricing-cards-container">
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developed Countries</div>
+                            <div class="pricing-main-price">150 USD</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">100 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card accent">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developing Countries</div>
+                            <div class="pricing-main-price">100 USD</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">75 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">National (India)</div>
+                            <div class="pricing-main-price">1,200 INR</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">600 INR</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="fee-table-title"
+                    style="text-align: center; margin-top: 40px; margin-bottom: 30px; font-size: 1.6rem; font-weight: 700;">
+                    Students <span
+                        style="font-size: 1.05rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 5px;">(One-day
+                        International Summit)</span></h3>
+                <div class="pricing-cards-container">
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developed Countries</div>
+                            <div class="pricing-main-price">100 USD</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">50 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card accent">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">Developing Countries</div>
+                            <div class="pricing-main-price">75 USD</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">40 USD</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-card-header">
+                            <div class="pricing-category">National (India)</div>
+                            <div class="pricing-main-price">1,000 INR</div>
+                            <div class="pricing-main-label">In-Person (Offline)</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>
+                                <span class="pricing-feature-label">Online (Recorded)</span>
+                                <span class="pricing-feature-value">500 INR</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div id="fee-view-filter" class="fee-tab-content">
+                <div class="fee-filter-controls">
+                    <div class="form-group">
+                        <label class="form-label" for="filter-participant">Participant Type</label>
+                        <select id="filter-participant" class="form-control" onchange="updateFeeFilter()">
+                            <option value="general">General Registration</option>
+                            <option value="phd">PhD Scholar</option>
+                            <option value="student">Student</option>
                         </select>
                     </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="firstName" class="form-label">First Name <span style="color: red;">*</span></label>
-                        <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Alan" required>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="middleName" class="form-label">Middle Name</label>
-                        <input type="text" id="middleName" name="middleName" class="form-control" placeholder="J.">
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label for="lastName" class="form-label">Last Name <span style="color: red;">*</span></label>
-                        <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Wake" required>
-                    </div>
-                </div>
-
-                <!-- Other Designation (Appears dynamically if "Other" is selected) -->
-                <div class="form-row" id="otherDesignationGroup" style="display: none; transition: all 0.3s ease;">
-                    <div class="form-group" style="max-width: 50%;">
-                        <label for="otherDesignation" class="form-label">Please Specify Designation <span style="color: red;">*</span></label>
-                        <input type="text" id="otherDesignation" name="otherDesignation" class="form-control" placeholder="Enter your specific designation">
-                    </div>
-                </div>
-
-                <!-- Row 2: Organization, Email, Date of Birth -->
-                <div class="form-row">
                     <div class="form-group">
-                        <label for="organization" class="form-label">Organization / Institution <span style="color: red;">*</span></label>
-                        <input type="text" id="organization" name="organization" class="form-control" placeholder="University / Institute Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email Address <span style="color: red;">*</span></label>
-                        <input type="email" id="email" name="email" class="form-control" placeholder="alan.wake@example.com" required readonly style="background-color: #EDF2F7; cursor: not-allowed;">
-                    </div>
-                    <div class="form-group">
-                        <label for="dob" class="form-label">Date of Birth <span style="color: red;">*</span></label>
-                        <input type="date" id="dob" name="dob" class="form-control" required>
-                    </div>
-                </div>
-
-                <!-- Row 3: Phone Number, Participant Category -->
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="phone" class="form-label">Phone Number <span style="color: red;">*</span></label>
-                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="participantType" class="form-label">Participant Category (Who are you?) <span style="color: red;">*</span></label>
-                        <select id="participantType" name="participantType" class="form-control" onchange="updateRequirementsOptions()" required>
-                            <option value="" disabled selected>Select Category</option>
-                            <option value="general">Academics / Field Practitioners (General)</option>
-                            <option value="phd">PhD Scholars</option>
-                            <option value="student">Students</option>
+                        <label class="form-label" for="filter-category">Country Category</label>
+                        <select id="filter-category" class="form-control" onchange="updateFeeFilter()">
+                            <option value="developed">Developed Countries</option>
+                            <option value="developing">Developing Countries</option>
+                            <option value="national">National (India)</option>
                         </select>
                     </div>
                 </div>
+                <div id="filtered-fee-result" class="filtered-fee-result">
+                    
+                </div>
+            </div>
+        </section>
 
-                <!-- Row 4: Country, Required Package -->
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="country" class="form-label">Country (Where are you from?) <span style="color: red;">*</span></label>
-                        <select id="country" name="country" class="form-control" onchange="handleCountryChange()" required>
-                            <option value="" disabled selected>Select Country</option>
-                            <option value="India">India</option>
-                            <option value="United States">United States</option>
-                            <option value="United Kingdom">United Kingdom</option>
-                            <option value="Australia">Australia</option>
-                            <option value="Canada">Canada</option>
-                            <option value="Germany">Germany</option>
-                            <option value="New Zealand">New Zealand</option>
-                            <option value="Singapore">Singapore</option>
-                            <option value="United Arab Emirates">United Arab Emirates</option>
-                            <option value="Afghanistan">Afghanistan</option>
-                            <option value="Bangladesh">Bangladesh</option>
-                            <option value="Brazil">Brazil</option>
-                            <option value="France">France</option>
-                            <option value="Japan">Japan</option>
-                            <option value="Malaysia">Malaysia</option>
-                            <option value="Nepal">Nepal</option>
-                            <option value="Netherlands">Netherlands</option>
-                            <option value="Nigeria">Nigeria</option>
-                            <option value="South Africa">South Africa</option>
-                            <option value="Sri Lanka">Sri Lanka</option>
-                            <option value="Switzerland">Switzerland</option>
-                        </select>
-                        <input type="hidden" id="countryCategory" name="countryCategory" value="">
+        
+
+        
+        
+        
+
+
+        
+        
+        
+        <section class="registration-form-section">
+            
+
+            
+            <div id="registration-form-wrapper">
+
+                
+                <div id="initialEmailCheckContainer" class="verification-box" style="margin-bottom: 25px;">
+                    <h4
+                        style="font-family: 'Outfit', sans-serif; color: var(--primary-purple); margin-bottom: 12px; font-weight: 700;">
+                        Start Registration</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">Please enter your email address to begin. We will check your abstract submission status.</p>
+                    <div class="verification-row">
+                        <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                            <label for="checkEmail" class="form-label">Email Address <span style="color: red;">*</span></label>
+                            <input type="email" id="checkEmail" class="form-control"
+                                placeholder="you@example.com">
+                        </div>
+                        <button type="button" class="btn-verify" id="btnCheckEmail"
+                            onclick="checkInitialEmail()">Proceed</button>
                     </div>
-                    <div class="form-group">
-                        <label for="requirement" class="form-label">Required Package <span style="color: red;">*</span></label>
-                        <select id="requirement" name="requirement" class="form-control" required>
-                            <option value="" disabled selected>Select Package</option>
-                        </select>
+                    <div id="initialCheckStatus" class="verification-status"></div>
+                    
+                    
+                    <div id="otpContainer" style="display: none; margin-top: 15px; border-top: 1px dashed var(--accent-gold); padding-top: 15px;">
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                            Please enter the 6-digit OTP sent to your email.
+                        </p>
+                        
+                        <div style="background-color: #EBF8FF; border-left: 4px solid #3182CE; padding: 12px 15px; margin-bottom: 20px; border-radius: 4px;">
+                            <p style="margin: 0; color: #2B6CB0; font-size: 0.85rem; display: flex; align-items: flex-start; gap: 8px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-top: 2px; flex-shrink: 0;"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                                <span><strong>Didn't receive the email?</strong><br>Kindly check your spam folder, or verify that the email address you entered is correct.</span>
+                            </p>
+                        </div>
+                        <div class="verification-row">
+                            <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                                <input type="text" id="otpInput" class="form-control" placeholder="XXXXXX" maxlength="6" aria-label="6-digit OTP">
+                            </div>
+                            <button type="button" class="btn-verify" id="btnVerifyOTP" onclick="submitOTP()" style="background-color: var(--accent-gold); color: #1D0A3F;">Verify OTP</button>
+                        </div>
+                        <div id="otpStatus" class="verification-status"></div>
+                        <div id="resendOtpContainer" style="margin-top: 10px; font-size: 0.85rem; text-align: right;">
+                            <a href="#" onclick="resendOTP(); return false;" style="color: var(--primary-purple); font-weight: 600; text-decoration: underline;">Resend OTP</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Passport Number: Dynamically revealed when Country is non-Indian -->
-                <div class="form-row" id="passportRow" style="display: none; transition: all 0.3s ease;">
-                    <div class="form-group" style="flex: 1 1 100%;">
-                        <label for="passportNumber" class="form-label">Passport Number</label>
-                        <input type="text" id="passportNumber" name="passportNumber" class="form-control" placeholder="Enter valid Passport Number">
-                    </div>
-                </div>
+                
+                <p style="color: red; font-size: 0.9em; margin-bottom: 15px;">* Fields are mandatory</p>
+                <form id="registrationForm" onsubmit="submitRegistration(event)" class="locked-form-overlay">
 
-                <!-- Address for Communication -->
-                <div class="form-row">
-                    <div class="form-group" style="flex: 1 1 100%;">
-                        <label for="communicationAddress" class="form-label">Address for Communication <span style="color: red;">*</span></label>
-                        <textarea id="communicationAddress" name="communicationAddress" class="form-control" rows="2" placeholder="Street Address, City, State/Province, Postal Code, Country" required style="resize: vertical; min-height: 70px;"></textarea>
+                    <!-- RESPONSIVE: 4-col row on desktop, stacks on mobile via grid -->
+                    <div class="form-row form-row--quad">
+                        <div class="form-group">
+                            <label for="designation" class="form-label">Designation <span style="color: red;">*</span></label>
+                            <select id="designation" name="designation" class="form-control" autocomplete="honorific-prefix" onchange="handleDesignationChange()" required>
+                                <option value="" disabled selected>Select Designation</option>
+                                <option value="Professor">Professor</option>
+                                <option value="Associate Professor">Associate Professor</option>
+                                <option value="Assistant Professor">Assistant Professor</option>
+                                <option value="Dr. / Researcher">Dr. / Researcher</option>
+                                <option value="Research Scholar">Research Scholar</option>
+                                <option value="Postdoctoral Fellow">Postdoctoral Fellow</option>
+                                <option value="Dean / Director / Principal">Dean / Director / Principal</option>
+                                <option value="Lecturer / Senior Lecturer">Lecturer / Senior Lecturer</option>
+                                <option value="Field Practitioner / Consultant">Field Practitioner / Consultant</option>
+                                <option value="Student">Student</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name <span style="color: red;">*</span></label>
+                            <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Alan"
+                                autocomplete="given-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="middleName" class="form-label">Middle Name</label>
+                            <input type="text" id="middleName" name="middleName" class="form-control" placeholder="J."
+                                autocomplete="additional-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name <span style="color: red;">*</span></label>
+                            <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Wake"
+                                autocomplete="family-name" required>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Participation Details Section -->
-                <div style="margin-top: 25px; margin-bottom: 25px; padding-top: 20px; border-top: 2px solid #E2E8F0;">
-                    <h3 style="color: var(--primary-purple); font-size: 1.18rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7.5" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
-                        Participation Details
-                    </h3>
+                    <!-- Other Designation (Appears only if "Other" is selected) -->
+                    <div class="form-row" id="otherDesignationGroup" style="display: none; transition: all 0.3s ease;">
+                        <div class="form-group" id="otherDesignationFieldGroup">
+                            <label for="otherDesignation" class="form-label">Please Specify Designation <span style="color: red;">*</span></label>
+                            <input type="text" id="otherDesignation" name="otherDesignation" class="form-control" placeholder="Enter your designation">
+                        </div>
+                    </div>
+
+                    <div class="form-row form-row--wide">
+                        <div class="form-group">
+                            <label for="organization" class="form-label">Organization / Institution <span style="color: red;">*</span></label>
+                            <input type="text" id="organization" name="organization" class="form-control"
+                                placeholder="University / Institution Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address <span style="color: red;">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control"
+                                placeholder="alan.wake@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob" class="form-label">Date of Birth <span style="color: red;">*</span></label>
+                            <input type="date" id="dob" name="dob" class="form-control" required>
+                        </div>
+                    </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="modeOfPresentation" class="form-label">Mode of Presentation <span style="color: red;">*</span></label>
-                            <select id="modeOfPresentation" name="modeOfPresentation" class="form-control" onchange="handleModeChange()" required>
-                                <option value="" disabled selected>Select Mode of Presentation</option>
-                                <option value="In-person presentation">In-person presentation</option>
-                                <option value="Online (virtual presentation) subject to approval">Online (virtual presentation) subject to approval</option>
-                                <option value="Attending as a delegate without presenting (in person)">Attending as a delegate without presenting (in person)</option>
-                                <option value="Attending as a delegate (online)">Attending as a delegate (online)</option>
-                            </select>
+                            <label for="phone" class="form-label">Phone Number <span style="color: red;">*</span></label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210"
+                                required>
                         </div>
-
-                        <div class="form-group" id="typeOfPresentationGroup">
-                            <label for="typeOfPresentation" class="form-label">Type of Presentation <span style="color: red;" id="typePresStar">*</span></label>
-                            <select id="typeOfPresentation" name="typeOfPresentation" class="form-control" required>
-                                <option value="" disabled selected>Select Type of Presentation</option>
-                                <option value="Paper presentation">Paper presentation</option>
-                                <option value="Panel presentation">Panel presentation</option>
-                                <option value="Workshop">Workshop</option>
-                                <option value="Pecha Kucha">Pecha Kucha</option>
-                                <option value="Student track: seed ideas">Student track: seed ideas</option>
-                                <option value="Student track: best student paper">Student track: best student paper</option>
-                                <option value="PhD scholar track: best paper">PhD scholar track: best paper</option>
-                                <option value="PhD scholar track: best poster">PhD scholar track: best poster</option>
+                        <div class="form-group">
+                            <label for="participantType" class="form-label">Participant Category <span style="color: red;">*</span></label>
+                            <select id="participantType" name="participantType" class="form-control"
+                                onchange="updateRequirementsOptions()" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="general">Academics / Field Practitioners (General)</option>
+                                <option value="phd">PhD Scholars</option>
+                                <option value="student">Students</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="form-row">
-                        <div class="form-group" style="max-width: 50%;">
-                            <label for="foodPreference" class="form-label">Food Preference <span style="color: red;">*</span></label>
-                            <select id="foodPreference" name="foodPreference" class="form-control" required>
-                                <option value="" disabled selected>Select Food Preference</option>
-                                <option value="Veg">Veg</option>
-                                <option value="Non veg">Non veg</option>
+                        <div class="form-group">
+                            <label for="country" class="form-label">Country (Where are you from?) <span style="color: red;">*</span></label>
+                            <select id="country" name="country" class="form-control"
+                                onchange="handleCountryChange()" required>
+                                <option value="" disabled selected>Select Country</option>
+                                <option value="Afghanistan">Afghanistan</option>
+                                <option value="Albania">Albania</option>
+                                <option value="Algeria">Algeria</option>
+                                <option value="Andorra">Andorra</option>
+                                <option value="Angola">Angola</option>
+                                <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="Armenia">Armenia</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Austria">Austria</option>
+                                <option value="Azerbaijan">Azerbaijan</option>
+                                <option value="Bahamas">Bahamas</option>
+                                <option value="Bahrain">Bahrain</option>
+                                <option value="Bangladesh">Bangladesh</option>
+                                <option value="Barbados">Barbados</option>
+                                <option value="Belarus">Belarus</option>
+                                <option value="Belgium">Belgium</option>
+                                <option value="Belize">Belize</option>
+                                <option value="Benin">Benin</option>
+                                <option value="Bhutan">Bhutan</option>
+                                <option value="Bolivia">Bolivia</option>
+                                <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                                <option value="Botswana">Botswana</option>
+                                <option value="Brazil">Brazil</option>
+                                <option value="Brunei">Brunei</option>
+                                <option value="Bulgaria">Bulgaria</option>
+                                <option value="Burkina Faso">Burkina Faso</option>
+                                <option value="Burundi">Burundi</option>
+                                <option value="Cabo Verde">Cabo Verde</option>
+                                <option value="Cambodia">Cambodia</option>
+                                <option value="Cameroon">Cameroon</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Central African Republic">Central African Republic</option>
+                                <option value="Chad">Chad</option>
+                                <option value="Chile">Chile</option>
+                                <option value="China">China</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Comoros">Comoros</option>
+                                <option value="Congo">Congo</option>
+                                <option value="Costa Rica">Costa Rica</option>
+                                <option value="Croatia">Croatia</option>
+                                <option value="Cuba">Cuba</option>
+                                <option value="Cyprus">Cyprus</option>
+                                <option value="Czech Republic">Czech Republic</option>
+                                <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
+                                <option value="Denmark">Denmark</option>
+                                <option value="Djibouti">Djibouti</option>
+                                <option value="Dominica">Dominica</option>
+                                <option value="Dominican Republic">Dominican Republic</option>
+                                <option value="Ecuador">Ecuador</option>
+                                <option value="Egypt">Egypt</option>
+                                <option value="El Salvador">El Salvador</option>
+                                <option value="Equatorial Guinea">Equatorial Guinea</option>
+                                <option value="Eritrea">Eritrea</option>
+                                <option value="Estonia">Estonia</option>
+                                <option value="Eswatini">Eswatini</option>
+                                <option value="Ethiopia">Ethiopia</option>
+                                <option value="Fiji">Fiji</option>
+                                <option value="Finland">Finland</option>
+                                <option value="France">France</option>
+                                <option value="Gabon">Gabon</option>
+                                <option value="Gambia">Gambia</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="Greece">Greece</option>
+                                <option value="Grenada">Grenada</option>
+                                <option value="Guatemala">Guatemala</option>
+                                <option value="Guinea">Guinea</option>
+                                <option value="Guyana">Guyana</option>
+                                <option value="Haiti">Haiti</option>
+                                <option value="Honduras">Honduras</option>
+                                <option value="Hong Kong">Hong Kong</option>
+                                <option value="Hungary">Hungary</option>
+                                <option value="Iceland">Iceland</option>
+                                <option value="India">India</option>
+                                <option value="Indonesia">Indonesia</option>
+                                <option value="Iran">Iran</option>
+                                <option value="Iraq">Iraq</option>
+                                <option value="Ireland">Ireland</option>
+                                <option value="Israel">Israel</option>
+                                <option value="Italy">Italy</option>
+                                <option value="Jamaica">Jamaica</option>
+                                <option value="Japan">Japan</option>
+                                <option value="Jordan">Jordan</option>
+                                <option value="Kazakhstan">Kazakhstan</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Kiribati">Kiribati</option>
+                                <option value="Kuwait">Kuwait</option>
+                                <option value="Kyrgyzstan">Kyrgyzstan</option>
+                                <option value="Laos">Laos</option>
+                                <option value="Latvia">Latvia</option>
+                                <option value="Lebanon">Lebanon</option>
+                                <option value="Lesotho">Lesotho</option>
+                                <option value="Liberia">Liberia</option>
+                                <option value="Libya">Libya</option>
+                                <option value="Liechtenstein">Liechtenstein</option>
+                                <option value="Lithuania">Lithuania</option>
+                                <option value="Luxembourg">Luxembourg</option>
+                                <option value="Madagascar">Madagascar</option>
+                                <option value="Malawi">Malawi</option>
+                                <option value="Malaysia">Malaysia</option>
+                                <option value="Maldives">Maldives</option>
+                                <option value="Mali">Mali</option>
+                                <option value="Malta">Malta</option>
+                                <option value="Marshall Islands">Marshall Islands</option>
+                                <option value="Mauritania">Mauritania</option>
+                                <option value="Mauritius">Mauritius</option>
+                                <option value="Mexico">Mexico</option>
+                                <option value="Micronesia">Micronesia</option>
+                                <option value="Moldova">Moldova</option>
+                                <option value="Monaco">Monaco</option>
+                                <option value="Mongolia">Mongolia</option>
+                                <option value="Montenegro">Montenegro</option>
+                                <option value="Morocco">Morocco</option>
+                                <option value="Mozambique">Mozambique</option>
+                                <option value="Myanmar">Myanmar</option>
+                                <option value="Namibia">Namibia</option>
+                                <option value="Nauru">Nauru</option>
+                                <option value="Nepal">Nepal</option>
+                                <option value="Netherlands">Netherlands</option>
+                                <option value="New Zealand">New Zealand</option>
+                                <option value="Nicaragua">Nicaragua</option>
+                                <option value="Niger">Niger</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="North Korea">North Korea</option>
+                                <option value="North Macedonia">North Macedonia</option>
+                                <option value="Norway">Norway</option>
+                                <option value="Oman">Oman</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="Palau">Palau</option>
+                                <option value="Palestine">Palestine</option>
+                                <option value="Panama">Panama</option>
+                                <option value="Papua New Guinea">Papua New Guinea</option>
+                                <option value="Paraguay">Paraguay</option>
+                                <option value="Peru">Peru</option>
+                                <option value="Philippines">Philippines</option>
+                                <option value="Poland">Poland</option>
+                                <option value="Portugal">Portugal</option>
+                                <option value="Qatar">Qatar</option>
+                                <option value="Romania">Romania</option>
+                                <option value="Russia">Russia</option>
+                                <option value="Rwanda">Rwanda</option>
+                                <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                                <option value="Saint Lucia">Saint Lucia</option>
+                                <option value="Samoa">Samoa</option>
+                                <option value="San Marino">San Marino</option>
+                                <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                                <option value="Saudi Arabia">Saudi Arabia</option>
+                                <option value="Senegal">Senegal</option>
+                                <option value="Serbia">Serbia</option>
+                                <option value="Seychelles">Seychelles</option>
+                                <option value="Sierra Leone">Sierra Leone</option>
+                                <option value="Singapore">Singapore</option>
+                                <option value="Slovakia">Slovakia</option>
+                                <option value="Slovenia">Slovenia</option>
+                                <option value="Solomon Islands">Solomon Islands</option>
+                                <option value="Somalia">Somalia</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="South Korea">South Korea</option>
+                                <option value="South Sudan">South Sudan</option>
+                                <option value="Spain">Spain</option>
+                                <option value="Sri Lanka">Sri Lanka</option>
+                                <option value="Sudan">Sudan</option>
+                                <option value="Suriname">Suriname</option>
+                                <option value="Sweden">Sweden</option>
+                                <option value="Switzerland">Switzerland</option>
+                                <option value="Syria">Syria</option>
+                                <option value="Taiwan">Taiwan</option>
+                                <option value="Tajikistan">Tajikistan</option>
+                                <option value="Tanzania">Tanzania</option>
+                                <option value="Thailand">Thailand</option>
+                                <option value="Timor-Leste">Timor-Leste</option>
+                                <option value="Togo">Togo</option>
+                                <option value="Tonga">Tonga</option>
+                                <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                                <option value="Tunisia">Tunisia</option>
+                                <option value="Turkey">Turkey</option>
+                                <option value="Turkmenistan">Turkmenistan</option>
+                                <option value="Tuvalu">Tuvalu</option>
+                                <option value="Uganda">Uganda</option>
+                                <option value="Ukraine">Ukraine</option>
+                                <option value="United Arab Emirates">United Arab Emirates</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="United States">United States</option>
+                                <option value="Uruguay">Uruguay</option>
+                                <option value="Uzbekistan">Uzbekistan</option>
+                                <option value="Vanuatu">Vanuatu</option>
+                                <option value="Vatican City">Vatican City</option>
+                                <option value="Venezuela">Venezuela</option>
+                                <option value="Vietnam">Vietnam</option>
+                                <option value="Yemen">Yemen</option>
+                                <option value="Zambia">Zambia</option>
+                                <option value="Zimbabwe">Zimbabwe</option>
+                            </select>
+                            <input type="hidden" id="countryCategory" name="countryCategory" value="">
+                        </div>
+                        <div class="form-group">
+                            <label for="requirement" class="form-label">Registration Type <span style="color: red;">*</span></label>
+                            <select id="requirement" name="requirement" class="form-control" required>
+                                <option value="" disabled selected>Select Registration Type</option>
+                                
                             </select>
                         </div>
                     </div>
-                </div>
 
-                <!-- Terms and Conditions -->
-                <div class="checkbox-group">
-                    <input type="checkbox" id="terms" name="terms" required checked>
-                    <label for="terms" class="checkbox-label">I agree to the <a href="payment-policy.html" target="_blank" style="color: var(--primary-purple); font-weight: 600;">Terms & Conditions</a> and Payment Policy.</label>
-                </div>
+                    <!-- Passport Number (Popped up if nationality is non-Indian) -->
+                    <div class="form-row" id="passportRow" style="display: none; transition: all 0.3s ease; align-items: end;">
+                        <div class="form-group">
+                            <label for="passportNumber" class="form-label">Passport Number <span style="color: red;">*</span> <span style="font-size: 0.85rem; font-weight: normal; color: #64748b;">(Required for non-Indian participants)</span></label>
+                            <input type="text" id="passportNumber" name="passportNumber" class="form-control" placeholder="Enter your Passport Number">
+                        </div>
+                        <div class="form-group">
+                            <div style="background-color: #FFF9E6; border-left: 4px solid var(--accent-gold); padding: 12px 15px; border-radius: 6px; min-height: 48px; display: flex; align-items: center; gap: 10px; box-sizing: border-box;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" style="color: var(--primary-purple); flex-shrink: 0;"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                                <span style="color: var(--primary-purple); font-size: 0.88rem; line-height: 1.45; font-weight: 500;">Passport details are required to obtain the Government of India clearance needed for your conference visa.</span>
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- Submit Button -->
-                <div style="text-align: center;">
-                    <button type="submit" class="btn-register" id="btnSubmitPreview">Proceed to Payment Details &rarr;</button>
-                </div>
-            </form>
-        </section>
+                    <!-- Address for Communication -->
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="communicationAddress" class="form-label">Address for Communication <span style="color: red;">*</span></label>
+                            <textarea id="communicationAddress" name="communicationAddress" class="form-control" rows="2" placeholder="Street address, City, State/Province, Postal Code, Country" required style="resize: vertical; min-height: 70px;"></textarea>
+                        </div>
+                    </div>
 
+                    <!-- Participation Details Section -->
+                    <div style="margin-top: 25px; margin-bottom: 25px; padding-top: 20px; border-top: 2px solid #E2E8F0;">
+                        <h3 style="color: var(--primary-purple); font-size: 1.18rem; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7.5" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                            Participation Details
+                        </h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="modeOfPresentation" class="form-label">Mode of Presentation <span style="color: red;">*</span></label>
+                                <select id="modeOfPresentation" name="modeOfPresentation" class="form-control" onchange="handleModeChange()" required>
+                                    <option value="" disabled selected>Select Mode of Presentation</option>
+                                    <option value="In-person presentation">In-person presentation</option>
+                                    <option value="Online (virtual presentation) subject to approval">Online (virtual presentation) subject to approval</option>
+                                    <option value="Attending as a delegate without presenting (in person)">Attending as a delegate without presenting (in person)</option>
+                                    <option value="Attending as a delegate (online)">Attending as a delegate (online)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" id="typeOfPresentationGroup">
+                                <label for="typeOfPresentation" class="form-label">Type of Presentation <span style="color: red;" id="typePresStar">*</span></label>
+                                <select id="typeOfPresentation" name="typeOfPresentation" class="form-control" required>
+                                    <option value="" disabled selected>Select Type of Presentation</option>
+                                    <option value="Paper presentation">Paper presentation</option>
+                                    <option value="Panel presentation">Panel presentation</option>
+                                    <option value="Workshop">Workshop</option>
+                                    <option value="Pecha Kucha">Pecha Kucha</option>
+                                    <option value="Student track: seed ideas">Student track: seed ideas</option>
+                                    <option value="Student track: best student paper">Student track: best student paper</option>
+                                    <option value="PhD scholar track: best paper">PhD scholar track: best paper</option>
+                                    <option value="PhD scholar track: best poster">PhD scholar track: best poster</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" id="foodPreferenceGroup">
+                                <label for="foodPreference" class="form-label">Food Preference <span style="color: red;">*</span></label>
+                                <select id="foodPreference" name="foodPreference" class="form-control" required>
+                                    <option value="" disabled selected>Select Food Preference</option>
+                                    <option value="Veg">Veg</option>
+                                    <option value="Non veg">Non veg</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="consent-checkboxes" style="margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px;">
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="infoAccuracy" name="infoAccuracy" required>
+                            <label for="infoAccuracy" class="checkbox-label">I hereby declare that all the information provided above is true and accurate to the best of my knowledge. <span style="color: red;">*</span></label>
+                        </div>
+
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms" class="checkbox-label">I agree to the <a href="payment-policy.html"
+                                    target="_blank" rel="noopener noreferrer" style="color: var(--primary-purple); font-weight: 600;">Terms &amp;
+                                    Conditions</a> and Payment Policy. <span style="color: red;">*</span></label>
+                        </div>
+
+                        <div class="checkbox-group" style="margin-top: 0;">
+                            <input type="checkbox" id="emailConsent" name="emailConsent">
+                            <label for="emailConsent" class="checkbox-label">I agree to allow the organizers to use my email address for future conference updates, academic events, and related communications (optional).</label>
+                        </div>
+                    </div>
+
+                    <!-- FIX: Normal page flow action buttons container with 12px gap -->
+                    <div class="registration-buttons-group">
+                        <button type="submit" class="btn-register btn-reg-flow btn-proceed">Proceed to Payment Details</button>
+                    </div>
+                </form>
+            </div>
+
+            
+            
     </main>
 
     <main-footer></main-footer>
+
+    <script>
+        function toggleAccordion(icon) {
+            const strip = icon.closest('.info-strip');
+            const content = strip.querySelector('.info-content');
+            const isExpanded = strip.classList.contains('expanded');
+
+            if (isExpanded) {
+                
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.offsetHeight; 
+                content.style.maxHeight = "0";
+                strip.classList.remove('expanded');
+                icon.textContent = "+";
+            } else {
+                
+                strip.classList.add('expanded');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = "−";
+
+                content.addEventListener("transitionend", function handler() {
+                    if (strip.classList.contains("expanded")) {
+                        content.style.maxHeight = "none";
+                    }
+                    content.removeEventListener("transitionend", handler);
+                });
+            }
+        }
+
+        document.querySelectorAll('.info-header').forEach(header => {
+            header.addEventListener('click', () => toggleAccordion(header));
+
+            
+            const strip = header.parentElement;
+            if (strip.classList.contains('expanded')) {
+                const content = strip.querySelector('.info-content');
+                content.style.maxHeight = 'none';
+                content.style.opacity = '1';
+            }
+        });
+    </script>
 
     <script>
         const feeData = {
@@ -636,6 +959,81 @@
             }
         };
 
+        function showFeeTab(tab) {
+            document.querySelectorAll('.fee-toggle-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.fee-tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tab === 'all') {
+                document.getElementById('btn-view-all').classList.add('active');
+                document.getElementById('fee-view-all').classList.add('active');
+            } else {
+                document.getElementById('btn-filter').classList.add('active');
+                document.getElementById('fee-view-filter').classList.add('active');
+                updateFeeFilter();
+            }
+        }
+
+        function updateFeeFilter() {
+            const participant = document.getElementById('filter-participant').value;
+            const category = document.getElementById('filter-category').value;
+            const resultContainer = document.getElementById('filtered-fee-result');
+
+            const data = feeData[participant][category];
+            let html = `<h4 style="margin-bottom: 15px; color: var(--primary-purple); font-family: 'Outfit', sans-serif;">Your Applicable Fees</h4>`;
+
+            data.forEach(item => {
+                html += `
+                    <div class="result-card">
+                        <div class="result-label">${item.label}</div>
+                        <div class="result-value">${item.value}</div>
+                    </div>
+                `;
+            });
+
+            resultContainer.innerHTML = html;
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFeeFilter();
+        });
+    </script>
+
+    
+    <script>
+        
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
+        const spinnerSvg = '<svg style="animation: spin 1s linear infinite; margin-right: 8px; width: 18px; height: 18px; display: inline-block; vertical-align: text-bottom;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" style="opacity: 0.25;"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" style="opacity: 0.75;"></path></svg>';
+
+        
+        let registrationState = {
+            abstractSubmitted: '',
+            isVerified: false,
+            firstName: '',
+            middleName: '',
+            lastName: '',
+            email: '',
+            organization: '',
+            phone: '',
+            dob: '',
+            participantType: '',
+            country: '',
+            countryCategory: '',
+            requirementIndex: -1,
+            requirementLabel: '',
+            requirementCostText: '',
+            currency: 'USD',
+            basePrice: 0,
+            gstPrice: 0,
+            totalPrice: 0,
+            transactionId: ''
+        };
+
         // World Bank FY27 High-Income (Developed) countries matching dropdown options (CLASS_2026_10_08.xlsx)
         const DEVELOPED_COUNTRIES = [
             "Andorra", "Antigua and Barbuda", "Australia", "Austria", "Bahamas",
@@ -653,79 +1051,14 @@
             "United States", "Uruguay", "Vatican City"
         ];
 
-        // 1. Instant Email Unlock (Zero DB check)
-        function unlockFormPreview() {
-            const emailInput = document.getElementById('checkEmail');
-            const emailVal = emailInput.value.trim().toLowerCase();
-            const statusDiv = document.getElementById('initialCheckStatus');
-            const form = document.getElementById('registrationForm');
-            const mainEmail = document.getElementById('email');
-
-            if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
-                statusDiv.innerHTML = '⚠ Please enter a valid email address to test the form.';
-                statusDiv.className = 'verification-status error';
-                statusDiv.style.display = 'flex';
-                emailInput.focus();
-                return;
-            }
-
-            // Immediately unlock the form
-            statusDiv.innerHTML = `✓ <strong>Preview Mode Active:</strong> Verified for email <em>${emailVal}</em>. Registration form unlocked!`;
-            statusDiv.className = 'verification-status success';
-            statusDiv.style.display = 'flex';
-
-            form.classList.remove('locked-form-overlay');
-            mainEmail.value = emailVal;
-
-            // Optional autofill button for rapid testing
-            if (!document.getElementById('quickFillBtn')) {
-                const fillBtn = document.createElement('button');
-                fillBtn.type = 'button';
-                fillBtn.id = 'quickFillBtn';
-                fillBtn.style = 'margin-top: 10px; background: none; border: none; color: #2B6CB0; text-decoration: underline; cursor: pointer; font-size: 0.85rem; font-weight: 600;';
-                fillBtn.textContent = '⚡ Click to auto-fill sample demo data';
-                fillBtn.onclick = autoFillDemoData;
-                statusDiv.parentNode.appendChild(fillBtn);
-            }
-        }
-
-        // Allow Enter key to unlock
-        document.getElementById('checkEmail').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                unlockFormPreview();
-            }
-        });
-
-        // Auto-fill convenience helper for the client review
-        function autoFillDemoData() {
-            document.getElementById('designation').value = 'Professor';
-            document.getElementById('firstName').value = 'Alan';
-            document.getElementById('middleName').value = 'J.';
-            document.getElementById('lastName').value = 'Wake';
-            document.getElementById('organization').value = 'International Institute of Social Research';
-            document.getElementById('dob').value = '1985-06-15';
-            document.getElementById('phone').value = '+1 415 555 2671';
-            document.getElementById('participantType').value = 'general';
-            document.getElementById('country').value = 'United States';
-            handleCountryChange();
-            document.getElementById('passportNumber').value = 'P98765432';
-            document.getElementById('communicationAddress').value = '742 Evergreen Terrace, Springfield, OR 97477, United States';
-            document.getElementById('modeOfPresentation').value = 'In-person presentation';
-            handleModeChange();
-            document.getElementById('typeOfPresentation').value = 'Paper presentation';
-            document.getElementById('foodPreference').value = 'Veg';
-            document.getElementById('requirement').selectedIndex = 1; // Pick second package
-        }
-
-        // 2. Designation Custom "Other" Toggle
+        
         function handleDesignationChange() {
             const desig = document.getElementById('designation').value;
             const otherGroup = document.getElementById('otherDesignationGroup');
             const otherInput = document.getElementById('otherDesignation');
             if (otherGroup) {
                 if (desig === 'Other') {
-                    otherGroup.style.display = 'flex';
+                    otherGroup.style.display = 'grid';
                     if (otherInput) {
                         otherInput.required = true;
                         otherInput.focus();
@@ -740,7 +1073,6 @@
             }
         }
 
-        // 3. Country Change Handler (Toggles Passport Popup & Fee Tier)
         function handleCountryChange() {
             const countrySelect = document.getElementById('country');
             const countryVal = countrySelect.value;
@@ -761,7 +1093,7 @@
                 } else {
                     cCatInput.value = 'developing';
                 }
-                if (passportRow) passportRow.style.display = 'flex';
+                if (passportRow) passportRow.style.display = 'grid';
                 if (passportInput) {
                     passportInput.required = true;
                 }
@@ -770,25 +1102,6 @@
             updateRequirementsOptions();
         }
 
-        // 4. Update Requirements Dropdown according to category & tier
-        function updateRequirementsOptions() {
-            const pType = document.getElementById('participantType').value;
-            const cCat = document.getElementById('countryCategory').value;
-            const reqSelect = document.getElementById('requirement');
-
-            reqSelect.innerHTML = '<option value="" disabled selected>Select Package</option>';
-
-            if (pType && cCat && feeData[pType] && feeData[pType][cCat]) {
-                feeData[pType][cCat].forEach((item, index) => {
-                    const opt = document.createElement('option');
-                    opt.value = index;
-                    opt.textContent = `${item.label} (${item.value})`;
-                    reqSelect.appendChild(opt);
-                });
-            }
-        }
-
-        // 5. Mode of Presentation Change Handler
         function handleModeChange() {
             const modeSelect = document.getElementById('modeOfPresentation');
             const typeSelect = document.getElementById('typeOfPresentation');
@@ -799,6 +1112,7 @@
             const mode = modeSelect.value;
             const isDelegateOnly = mode.includes('without presenting') || mode.includes('Attending as a delegate');
 
+            // Handle presentation type requirement and options
             let naOption = typeSelect.querySelector('option[value="Not Applicable (Delegate only)"]');
             if (isDelegateOnly) {
                 if (!naOption) {
@@ -823,6 +1137,7 @@
                 }
             }
 
+            // Handle food preference for online participants
             let naFood = foodSelect.querySelector('option[value="Not Applicable (Online)"]');
             if (mode.includes('(online)') || mode.includes('Online (virtual presentation)')) {
                 if (!naFood) {
@@ -842,14 +1157,96 @@
             }
         }
 
-        // 6. Submit Preview Handler (Direct to Payment Process Preview via sessionStorage, Zero DB)
-        function submitRegistrationPreview(event) {
+        
+        async function checkInitialEmail() {
+            const emailVal = document.getElementById('checkEmail').value.trim().toLowerCase();
+            const statusDiv = document.getElementById('initialCheckStatus');
+            const btn = document.getElementById('btnCheckEmail');
+            const form = document.getElementById('registrationForm');
+
+            if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                statusDiv.innerHTML = '<span style="color: #C53030;">⚠ Please enter a valid email address.</span>';
+                statusDiv.className = 'verification-status error';
+                statusDiv.style.display = 'flex';
+                return;
+            }
+
+            // Preview Mode: Unlock form immediately with zero database/SMTP calls
+            registrationState.pendingEmail = emailVal;
+            registrationState.isVerified = true;
+            registrationState.email = emailVal;
+            registrationState.abstractSubmitted = 'no';
+
+            document.getElementById('checkEmail').readOnly = true;
+            btn.disabled = true;
+            btn.innerHTML = 'Verified';
+            btn.style.backgroundColor = '#CBD5E0';
+            btn.style.color = '#718096';
+
+            statusDiv.innerHTML = `
+                <span class="verified-badge">✓ Email Verified</span>
+                <span style="color: #2F855A; margin-left: 10px;">Preview mode active (No database saved). You can now proceed.</span>
+            `;
+            statusDiv.className = 'verification-status success';
+            statusDiv.style.color = '#2F855A';
+            statusDiv.style.display = 'block';
+
+            const mainEmail = document.getElementById('email');
+            if (mainEmail) {
+                mainEmail.value = emailVal;
+                mainEmail.readOnly = true;
+            }
+
+            if (form) {
+                form.classList.remove('locked-form-overlay');
+                form.classList.add('unlocked-form');
+            }
+        }
+
+        async function submitOTP() {
+            // Unused in client preview mode; kept as safe no-network stub
+        }
+
+        async function resendOTP() {
+            // Unused in client preview mode; kept as safe no-network stub
+        }
+
+
+        function updateRequirementsOptions() {
+            const pType = document.getElementById('participantType').value;
+            const cCat = document.getElementById('countryCategory').value;
+            const reqSelect = document.getElementById('requirement');
+
+            
+            reqSelect.innerHTML = '<option value="" disabled selected>Select Registration Type</option>';
+
+            if (!pType || !cCat) return;
+
+            
+            const data = feeData[pType][cCat];
+
+            if (data && data.length > 0) {
+                data.forEach((item, index) => {
+                    const opt = document.createElement('option');
+                    opt.value = index;
+                    opt.textContent = `${item.label} (${item.value})`;
+                    reqSelect.appendChild(opt);
+                });
+            }
+        }
+
+        
+
+        
+        async function submitRegistration(event) {
             event.preventDefault();
+
+            
+            const status = registrationState.abstractSubmitted || 'no';
 
             const capitalize = (s) => s.replace(/\b\w/g, c => c.toUpperCase());
             const desigSelect = document.getElementById('designation');
             let designation = desigSelect ? desigSelect.value.trim() : '';
-
             if (designation === 'Other') {
                 const otherInput = document.getElementById('otherDesignation');
                 const customDesig = otherInput ? otherInput.value.trim() : '';
@@ -926,50 +1323,110 @@
                 return;
             }
 
+            const infoAccuracyEl = document.getElementById('infoAccuracy');
+            if (!infoAccuracyEl || !infoAccuracyEl.checked) {
+                alert('Please confirm that the information provided is true and accurate.');
+                if (infoAccuracyEl) infoAccuracyEl.focus();
+                return;
+            }
+
+            const termsEl = document.getElementById('terms');
+            if (!termsEl || !termsEl.checked) {
+                alert('Please agree to the Terms & Conditions and Payment Policy.');
+                if (termsEl) termsEl.focus();
+                return;
+            }
+
+            const emailConsentEl = document.getElementById('emailConsent');
+            const emailConsentVal = (emailConsentEl && emailConsentEl.checked) ? 'yes' : 'no';
+
+            
             const selectedPackageData = feeData[pType][cCat][reqIdx];
-            const rawCost = selectedPackageData.value;
+
+            
+            registrationState.designation = designation;
+            registrationState.firstName = firstName;
+            registrationState.middleName = middleName;
+            registrationState.lastName = lastName;
+            registrationState.email = email;
+            registrationState.organization = organization;
+            registrationState.phone = phone;
+            registrationState.dob = dob;
+            registrationState.participantType = pTypeSelect.options[pTypeSelect.selectedIndex].text;
+            registrationState.country = countryVal;
+            registrationState.passportNumber = passportVal;
+            registrationState.communicationAddress = commAddr;
+            registrationState.modeOfPresentation = modeVal;
+            registrationState.typeOfPresentation = typeVal;
+            registrationState.foodPreference = foodVal;
+            
+            registrationState.countryCategory = cCat === 'developed' ? 'Developed Countries' : (cCat === 'national' ? 'National (India)' : 'Developing Countries');
+            
+            registrationState.requirementIndex = reqIdx;
+            registrationState.requirementLabel = selectedPackageData.label;
+            registrationState.requirementCostText = selectedPackageData.value;
+
+            
+            const rawCost = selectedPackageData.value; 
             const numPart = rawCost.replace(/[^0-9]/g, '');
             const baseAmount = parseInt(numPart);
             const isINR = rawCost.includes('INR');
 
-            // Build clean preview object
+            registrationState.currency = isINR ? 'INR' : 'USD';
+            registrationState.basePrice = baseAmount;
+
+            
+            registrationState.gstPrice = 0;
+            registrationState.totalPrice = baseAmount;
+
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = spinnerSvg + 'Preparing preview...';
+
             const previewData = {
                 registrationId: 'ICSW-PREVIEW-' + Math.floor(100000 + Math.random() * 900000),
-                designation: designation,
-                firstName: firstName,
-                middleName: middleName,
-                lastName: lastName,
-                fullName: `${designation} ${firstName} ${middleName ? middleName + ' ' : ''}${lastName}`.trim(),
-                email: email,
-                organization: organization,
-                phone: phone,
-                dob: dob,
+                designation: registrationState.designation,
+                firstName: registrationState.firstName,
+                middleName: registrationState.middleName,
+                lastName: registrationState.lastName,
+                fullName: `${registrationState.designation} ${registrationState.firstName} ${registrationState.middleName ? registrationState.middleName + ' ' : ''}${registrationState.lastName}`.trim(),
+                email: registrationState.email,
+                organization: registrationState.organization,
+                phone: registrationState.phone,
+                dob: registrationState.dob,
                 participantType: pTypeSelect.options[pTypeSelect.selectedIndex].text,
-                country: countryVal,
-                countryCategory: cCat === 'developed' ? 'Developed Countries' : (cCat === 'national' ? 'National (India)' : 'Developing Countries'),
-                passportNumber: passportVal,
-                communicationAddress: commAddr,
-                modeOfPresentation: modeVal,
-                typeOfPresentation: typeVal,
-                foodPreference: foodVal,
-                package: `${selectedPackageData.label} (${rawCost})`,
-                baseAmount: baseAmount,
-                currency: isINR ? 'INR' : 'USD',
+                country: registrationState.country,
+                countryCategory: registrationState.countryCategory,
+                passportNumber: registrationState.passportNumber,
+                communicationAddress: registrationState.communicationAddress,
+                modeOfPresentation: registrationState.modeOfPresentation,
+                typeOfPresentation: registrationState.typeOfPresentation,
+                foodPreference: registrationState.foodPreference,
+                package: `${registrationState.requirementLabel} (${rawCost})`,
+                baseAmount: registrationState.basePrice,
+                currency: registrationState.currency,
+                emailConsent: emailConsentVal,
+                abstractSubmitted: status,
                 createdDate: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
             };
 
-            // Store in browser sessionStorage (ZERO database dependencies)
-            sessionStorage.setItem('icsw_preview_registration', JSON.stringify(previewData));
-
-            // Show feedback button state
-            const submitBtn = document.getElementById('btnSubmitPreview');
-            submitBtn.textContent = 'Redirecting to Payment Process Preview...';
-            submitBtn.disabled = true;
+            try {
+                sessionStorage.setItem('icsw_preview_registration', JSON.stringify(previewData));
+            } catch (err) {
+                console.warn('Error storing preview data:', err);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                alert('Unable to store preview session data in browser storage.');
+                return;
+            }
 
             setTimeout(() => {
                 window.location.href = 'preview_process_payment.php';
-            }, 500);
+            }, 350);
         }
+
     </script>
 </body>
 

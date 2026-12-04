@@ -661,7 +661,7 @@
                             <span class="receipt-value" id="reviewFood">Veg</span>
                         </div>
                         <div class="receipt-item">
-                            <span class="receipt-label">Chosen Registration Package</span>
+                            <span class="receipt-label">Chosen Registration Type</span>
                             <span class="receipt-value" id="reviewPackage" style="color: var(--primary-purple);">Non-Residential</span>
                         </div>
                     </div>
@@ -680,7 +680,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td id="invoiceItemDesc">Registration Package Access Fee</td>
+                                <td id="invoiceItemDesc">Registration Type Fee</td>
                                 <td style="text-align: right; font-weight: 600;" id="invoiceBasePrice">₹ 5,000 INR</td>
                             </tr>
                             <tr class="total-row">
@@ -744,7 +744,7 @@
                         <span id="finalFood">Veg</span>
                     </div>
                     <div class="receipt-row">
-                        <span>Package Paid</span>
+                        <span>Registration Type</span>
                         <span id="finalPackage">Non-Residential</span>
                     </div>
                     <div class="receipt-row">
