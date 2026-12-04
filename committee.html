@@ -292,8 +292,10 @@
 
   <div class="committee-section">
 
+    <!-- Commented out: only displaying Saju M.D, Kiran Thampi, and Lorane Scaria
     <h2 class="section-title">CONFERENCE ADVISORY BOARD</h2>
     <div class="committee-grid" id="externalGrid"></div>
+    -->
 
     <h2 class="section-title">SCIENTIFIC COMMITTEE MEMBERS</h2>
     <div class="committee-grid" id="internalGrid"></div>
@@ -316,6 +318,7 @@
   <main-footer></main-footer>
 
   <script>
+    /* Commented out other members: only displaying Saju M.D, Kiran Thampi, and Lorane Scaria
     const external = [
   [
     "PROF. DENISE BURNETTE",
@@ -366,72 +369,17 @@
     "assets/committee/internal_placeholder.jpg"
   ]
 ];
+    */
 
   const internal = [
-   
-    
-  [
-    "DR. GOH SOON NOI",
-    "Sr Master Medical Social Worker, Changi General Hospital",
-    "Expert in medical social services and patient care systems.",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. HADAS ROSENNE",
-    "Medical Social Work Specialist, Hadassah Medical Center",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "PROF. MIRIAM SCHIFF",
-    "Dean, Hebrew University of Jerusalem",
-    "Researcher in trauma, migration, and resilience.",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "PROF. VARDA SOSKOLNE",
-    "Associate Professor, Bar-Ilan University",
-    "Specialist in social policy and health systems.",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  
 
-  // ✅ REMAINING FACULTY (ALPHABETICAL)
-  [
-    "DR. ANIL JOHN",
-    "Assistant Professor, Rajagiri College of Social Sciences",
+    [
+    "PROF. FR. SAJU M.D, PH.D",
+    "Principal & Professor, Rajagiri College of Social Sciences",
     "",
     "assets/committee/internal_placeholder.jpg"
   ],
-  [
-    "DR. ANISH K.R.",
-    "Associate Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. BINCY C. C",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. DEEPA RASHEED",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. GIJI GEORGE",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. KALYANI V.",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
+   
   [
     "DR. KIRAN THAMPI",
     "Head & Associate Professor, Rajagiri College of Social Sciences",
@@ -443,56 +391,7 @@
     "Assistant Professor, Rajagiri College of Social Sciences",
     "",
     "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "MATHEW T. JOHN",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. NYCIL ROMIS THOMAS",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. RAJEEV S. P.",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. REENA MERIN CHERIAN",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-    [
-    "PROF. FR. SAJU M.D, PH.D",
-    "Principal & Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. SHINTO JOSEPH CMI",
-    "Associate Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "SR. SHYBA BABU",
-    "Assistant Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
-  ],
-  [
-    "DR. SUNIROSE I.P",
-    "Associate Professor, Rajagiri College of Social Sciences",
-    "",
-    "assets/committee/internal_placeholder.jpg"
   ]
-   
   ];
 
   function renderCards(data, containerId) {
@@ -522,7 +421,7 @@
       `).join("");
   }
 
-  renderCards(external, "externalGrid");
+  /* renderCards(external, "externalGrid"); */
   renderCards(internal, "internalGrid");
 
     const modal = document.getElementById("profileModal");
