@@ -292,10 +292,8 @@
 
   <div class="committee-section">
 
-    <!-- Commented out: only displaying Saju M.D, Kiran Thampi, and Lorane Scaria
     <h2 class="section-title">CONFERENCE ADVISORY BOARD</h2>
     <div class="committee-grid" id="externalGrid"></div>
-    -->
 
     <h2 class="section-title">SCIENTIFIC COMMITTEE MEMBERS</h2>
     <div class="committee-grid" id="internalGrid"></div>
@@ -318,8 +316,7 @@
   <main-footer></main-footer>
 
   <script>
-    /* Commented out other members: only displaying Saju M.D, Kiran Thampi, and Lorane Scaria
-    const external = [
+  const external = [
   [
     "PROF. DENISE BURNETTE",
     "Samuel S. Wurtzel Endowed Faculty Chair in Social Work",
@@ -330,7 +327,7 @@
     "PROF. GEORGE PALATTIYIL",
     "Personal Chair of Social Work and Refugee Studies",
     "Expert in refugee studies, migration, and social policy.",
-    "assets/committee/internal_placeholder.jpg"
+    "assets/committee/george_palattiyil.jpg"
   ],
   [
     "PROF. JENNIFER HARRISON",
@@ -354,7 +351,7 @@
     "PROF. LYNETTE JOUBERT",
     "Professor, University of Melbourne",
     "Expert in mental health and social work education.",
-    "assets/committee/internal_placeholder.jpg"
+    "assets/committee/lynette_joubert.jpg"
   ],
   [
     "MS. POONAM DHANDA",
@@ -369,28 +366,50 @@
     "assets/committee/internal_placeholder.jpg"
   ]
 ];
-    */
 
   const internal = [
-
-    [
+  [
+    "DR. HADAS ROSENNE, PH.D., MSW",
+    "Department of Social Work Services, Hadassah Medical Organization",
+    "",
+    "assets/committee/hadas_rosenne.jpg"
+  ],
+  [
+    "SOON-NOI GOH (PHD)",
+    "Sr Master Medical Social Worker, Changi General Hospital",
+    "",
+    "assets/committee/internal_placeholder.jpg"
+  ],
+  [
+    "DR. FU FANG",
+    "Associate Professor & Head of Social Work Department at the School of Social Development and Public Policy, Fudan University, Shanghai, China",
+    "",
+    "assets/committee/fu_fang.png"
+  ],
+  [
     "PROF. FR. SAJU M.D, PH.D",
     "Principal & Professor, Rajagiri College of Social Sciences",
     "",
     "https://res.cloudinary.com/dswfp5fwx/image/upload/v1796413458/1689842549276_yaegtf.jpg"
   ],
-   
   [
     "DR. KIRAN THAMPI",
     "Head & Associate Professor, Rajagiri College of Social Sciences",
     "",
-    "assets/committee/internal_placeholder.jpg"
+    "assets/committee/kiran_thampi.jpg"
   ],
   [
     "DR. LORANE SCARIA",
     "Assistant Professor, Rajagiri College of Social Sciences",
     "",
     "https://res.cloudinary.com/dswfp5fwx/image/upload/v1796413446/1678096119585_pzdytj.jpg"
+  ],
+  [
+    /* Lee is family name; preferred not to have a photo for scientific committee */
+    "ASSOCIATE PROFESSOR GEOK LING LEE",
+    "Department of Social Work, National University of Singapore",
+    "",
+    ""
   ]
   ];
 
@@ -399,7 +418,7 @@
       data.map(m => `
         <div class="committee-card">
           <div class="card-header">
-            <img src="${m[3]}">
+            <img src="${m[3]}" alt="${m[0]}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%232d1060%22/><circle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%23c9a227%22/><path d=%22M24 106c0-20 16-32 36-32s36 12 36 32%22 fill=%22%23c9a227%22/></svg>';">
             <h3>${m[0]}</h3>
             <h4>${m[1]}</h4>
           </div>
@@ -421,7 +440,7 @@
       `).join("");
   }
 
-  /* renderCards(external, "externalGrid"); */
+  renderCards(external, "externalGrid");
   renderCards(internal, "internalGrid");
 
     const modal = document.getElementById("profileModal");
