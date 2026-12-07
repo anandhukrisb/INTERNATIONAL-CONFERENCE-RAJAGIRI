@@ -391,6 +391,13 @@
     "Assistant Professor, Rajagiri College of Social Sciences",
     "",
     "https://res.cloudinary.com/dswfp5fwx/image/upload/v1796413446/1678096119585_pzdytj.jpg"
+  ],
+  [
+    /* Lee is family name; preferred not to have a photo for scientific committee */
+    "ASSOCIATE PROFESSOR GEOK LING LEE",
+    "Department of Social Work, National University of Singapore",
+    "",
+    ""
   ]
   ];
 
@@ -399,7 +406,7 @@
       data.map(m => `
         <div class="committee-card">
           <div class="card-header">
-            <img src="${m[3]}">
+            ${m[3] ? `<img src="${m[3]}" alt="${m[0]}">` : ""}
             <h3>${m[0]}</h3>
             <h4>${m[1]}</h4>
           </div>
@@ -430,7 +437,14 @@
       if (e.target.classList.contains("open-profile")) {
         modal.classList.add("active");
         document.body.style.overflow = "hidden";
-        modal.querySelector("#modalImage").src = e.target.dataset.img;
+        const modalImg = modal.querySelector("#modalImage");
+        if (e.target.dataset.img) {
+          modalImg.src = e.target.dataset.img;
+          modalImg.style.display = "";
+        } else {
+          modalImg.removeAttribute("src");
+          modalImg.style.display = "none";
+        }
         modal.querySelector("#modalName").textContent = e.target.dataset.name;
         modal.querySelector("#modalAffiliation").textContent = e.target.dataset.affiliation;
         modal.querySelector("#modalDetails").textContent = e.target.dataset.details;
